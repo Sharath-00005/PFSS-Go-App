@@ -519,6 +519,10 @@
             <h2 id="h-staff" class="text-xl font-black text-obsidian-900">Staff directory</h2>
             <p class="text-xs text-stone-700">Manage employees and their PINs. PINs are stored securely and cannot be viewed after they are set.</p>
           </div>
+          <input id="empImportFile" type="file" accept=".csv,text/csv" class="hidden" aria-label="Choose the employee CSV from the HR app" />
+          <button type="button" data-act="import-emp" class="min-h-[44px] px-4 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-gold-300 text-xs font-black flex items-center gap-1.5 shadow-sm transition active:scale-95">
+            <i data-lucide="upload" class="w-4 h-4" aria-hidden="true"></i><span>Import from HR (CSV)</span>
+          </button>
           <button type="button" data-act="add-emp"
             class="min-h-[44px] px-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-obsidian-950 text-xs font-black flex items-center gap-1.5 shadow-sm transition active:scale-95">
             <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i><span>Add employee</span>
@@ -858,6 +862,7 @@
     const s = demoDb.sessions[token];
     if (!s || s.expiresAt < Date.now()) throw new Error('SESSION_EXPIRED');
     if (role && s.role !== role) throw new Error('FORBIDDEN');
+    if (s.role === 'employee' && (demoDb.employees.find((e) => e.id === s.employeeId) || {}).active === false) throw new Error('ACCOUNT_INACTIVE');
     return s;
   }
   function demoFix(site, p) {
@@ -882,7 +887,7 @@
           const ident = String(b.p_ident || '').trim().toLowerCase();
           const digits = ident.replace(/\D/g, '');
           const emp = demoDb.employees.find((e) => e.id.toLowerCase() === ident || (digits.length >= 10 && e.phone === digits));
-          if (!emp || emp.pin !== b.p_pin) return { ok: false, error: 'INVALID_CREDENTIALS' };
+          if (!emp || emp.active === false || emp.pin !== b.p_pin) return { ok: false, error: 'INVALID_CREDENTIALS' };
           employeeId = emp.id;
         }
         const token = 'demo-' + Math.random().toString(36).slice(2) + now.toString(36);
@@ -1014,6 +1019,7 @@
 
   const ERROR_TEXT = {
     SESSION_EXPIRED: 'Your session has ended. Please sign in again.',
+    ACCOUNT_INACTIVE: 'Your account is no longer active. Please contact your supervisor.',
     FORBIDDEN: 'You do not have permission to do that.',
     ALREADY_ON_DUTY: 'You are already checked in.',
     NOT_ON_DUTY: 'You are not checked in.',
@@ -1186,6 +1192,7 @@
       return true;
     } catch (err) {
       setSyncStatus('error');
+      if (err.message === 'ACCOUNT_INACTIVE') { await forceLogout('Your account is no longer active. Please contact your supervisor.'); return false; }
       if (err.message === 'SESSION_EXPIRED') {
         await forceLogout('Your session has ended. Please sign in again.');
         return false;
@@ -2426,6 +2433,123 @@
   /* =====================================================================
      ADMIN: STAFF
      ===================================================================== */
+  /* =====================================================================
+     IMPORT EMPLOYEES FROM THE HR APP ("Export for GeoAttend" CSV)
+     Review first, then apply. New PINs are shown once.
+     ===================================================================== */
+  let pendingImport = null;
+
+  function parseCsvText(text) {
+    const rows = [];
+    let row = [], cell = '', quoted = false;
+    const src = String(text).replace(/^\uFEFF/, '');
+    for (let i = 0; i < src.length; i++) {
+      const c = src[i];
+      if (quoted) {
+        if (c === '"') { if (src[i + 1] === '"') { cell += '"'; i++; } else quoted = false; }
+        else cell += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && src[i + 1] === '\n') i++;
+        row.push(cell); rows.push(row); row = []; cell = '';
+      } else cell += c;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter((r) => r.some((v) => v.trim() !== ''));
+  }
+
+  async function importEmployeesCsv(file) {
+    if (!file) return;
+    if (!isAdmin()) return showToast('Only the admin can import employees.', 'error');
+    if (file.size > 2000000) return showToast('That file is too large to be an employee list.', 'error');
+    let rows;
+    try { rows = parseCsvText(await file.text()); }
+    catch (_) { return showToast('The file could not be read.', 'error'); }
+
+    const head = (rows[0] || []).map((h) => h.trim().toLowerCase());
+    const at = (name) => head.indexOf(name);
+    const iId = at('employee id'), iName = at('name'), iStatus = at('status');
+    const iPhone = at('mobile'), iDept = at('department'), iSite = at('site');
+    if (iId < 0 || iName < 0 || iStatus < 0) {
+      return showToast('This is not the HR employee export. It needs Employee ID, Name and Status columns.', 'error');
+    }
+    if (rows.length < 2) return showToast('The file has no employees in it.', 'warning');
+
+    const cell = (r, i) => (i >= 0 && r[i] ? r[i].trim() : '');
+    const digits = (v) => String(v || '').replace(/\D/g, '');
+    const employees = state.employees.map((e) => ({ ...e }));
+    const siteNames = new Set(state.sites.map((s) => s.name.trim().toLowerCase()));
+    const result = { added: [], updated: [], left: [], errors: [], unknownSites: new Set() };
+    const newPins = {};
+    const seen = new Set();
+    const phoneTaken = (phone, exceptId) => !!phone && employees.some((e) => e.id !== exceptId && digits(e.phone) === phone);
+
+    rows.slice(1).forEach((r, idx) => {
+      const line = idx + 2;
+      const id = cell(r, iId).toUpperCase();
+      const name = cell(r, iName);
+      const phone = digits(cell(r, iPhone));
+      const dept = cell(r, iDept) || 'General staff';
+      const siteName = cell(r, iSite);
+      const isLeft = cell(r, iStatus).toLowerCase() === 'left';
+
+      if (!id || !name) { result.errors.push(`Line ${line}: Employee ID or Name is missing.`); return; }
+      if (seen.has(id)) { result.errors.push(`Line ${line}: ${id} appears twice. Only the first line is used.`); return; }
+      seen.add(id);
+      if (phone && phone.length < 10) { result.errors.push(`Line ${line}: ${id} has an invalid mobile number.`); return; }
+      if (siteName && !siteNames.has(siteName.toLowerCase())) result.unknownSites.add(siteName);
+
+      const existing = employees.find((e) => e.id === id);
+      if (existing) {
+        if (phoneTaken(phone, id)) { result.errors.push(`Line ${line}: the mobile number for ${id} is used by another employee.`); return; }
+        Object.assign(existing, { name, phone: phone || digits(existing.phone), role: dept, homeSite: siteName, active: !isLeft });
+        (isLeft ? result.left : result.updated).push(id);
+        return;
+      }
+      if (isLeft) { result.errors.push(`Line ${line}: ${id} is marked Left and is not in GeoAttend. Skipped.`); return; }
+      if (!phone) { result.errors.push(`Line ${line}: ${id} has no mobile number. Skipped.`); return; }
+      if (phoneTaken(phone, '')) { result.errors.push(`Line ${line}: the mobile number for ${id} is used by another employee.`); return; }
+      const pin = generatePin();
+      employees.push({ id, name, phone, role: dept, homeSite: siteName, active: true });
+      newPins[id] = pin;
+      result.added.push({ id, name, phone, pin });
+    });
+
+    pendingImport = { employees, newPins, added: result.added, updated: result.updated, left: result.left };
+    const unknown = [...result.unknownSites];
+    openModal('Review employee import', `
+      <div class="space-y-3 text-xs text-stone-900">
+        <p><strong>${result.added.length}</strong> new, <strong>${result.updated.length}</strong> updated, and <strong>${result.left.length}</strong> marked as left (their sign-in will stop).</p>
+        ${unknown.length ? `<p class="text-amber-950 bg-amber-50 border border-amber-300 rounded-xl p-2.5">Sites not set up in GeoAttend (kept as text only): ${unknown.map((u) => esc(u)).join(', ')}</p>` : ''}
+        ${result.errors.length ? `<div class="text-red-900 bg-red-50 border border-red-300 rounded-xl p-2.5"><strong>Skipped (${result.errors.length}):</strong>
+          <ul class="list-disc list-inside mt-1 space-y-0.5">${result.errors.slice(0, 30).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+        <button type="button" data-act="apply-import" class="w-full min-h-[48px] rounded-xl bg-gold-500 hover:bg-gold-600 text-obsidian-950 font-black text-sm">Apply import</button>
+      </div>`);
+  }
+
+  async function applyEmployeeImport() {
+    const p = pendingImport;
+    if (!p) return;
+    pendingImport = null;
+    state.employees = p.employees;
+    state.pendingPins = { ...state.pendingPins, ...p.newPins };
+    closeModal();
+    const ok = await saveConfig(`Import applied: ${p.added.length} new, ${p.updated.length} updated, ${p.left.length} left.`);
+    if (ok && p.added.length) openImportPinsModal(p.added);
+  }
+
+  function openImportPinsModal(added) {
+    const text = added.map((a) => `${a.name} (${a.id}) • Mobile ${a.phone} • PIN ${a.pin}`).join('\n');
+    openModal('New employee PINs', `
+      <div class="space-y-3">
+        <p class="text-xs text-stone-900">These PINs are shown only now. Share each one privately with its employee.</p>
+        <label for="importPinsText" class="sr-only">New employee PINs</label>
+        <textarea id="importPinsText" readonly rows="8" class="w-full rounded-xl border border-stone-400 bg-warmgray p-3 text-xs font-mono text-obsidian-900">${esc(text)}</textarea>
+        <button type="button" data-act="copy-import-pins" class="w-full min-h-[48px] rounded-xl bg-gold-500 hover:bg-gold-600 text-obsidian-950 font-black text-sm">Copy PINs</button>
+      </div>`);
+  }
+
   function renderStaffView() {
     const roleSel = el('staffRoleFilter');
     const prevRole = roleSel.value || 'All';
@@ -2449,9 +2573,10 @@
         <div class="space-y-1">
           <div class="flex items-start justify-between gap-2">
             <h3 class="font-extrabold text-sm text-obsidian-900">${esc(e.name)}</h3>
-            <span class="px-2 py-0.5 rounded-md bg-gold-100 text-obsidian-900 text-[10px] font-extrabold shrink-0">${esc(e.role)}</span>
+            <span class="px-2 py-0.5 rounded-md bg-gold-100 text-obsidian-900 text-[10px] font-extrabold shrink-0">${esc(e.role)}</span>${e.active === false ? '<span class="px-2 py-0.5 rounded-md bg-red-100 text-red-900 text-[10px] font-extrabold shrink-0">Left</span>' : ''}
           </div>
           <p class="text-xs text-stone-900 font-mono">${esc(e.id)} • ${esc(e.phone)}</p>
+          ${e.homeSite ? `<p class="text-[11px] text-stone-800">Home site: ${esc(e.homeSite)}</p>` : ''}
           ${state.pendingPins[e.id] ? '<p class="text-[11px] font-bold text-amber-900">New PIN not yet shared. Copy the welcome message.</p>' : ''}
         </div>
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-200">
@@ -2675,6 +2800,9 @@
       case 'edit-site': return openEditSiteModal(id);
       case 'delete-site': return deleteSite(id);
       case 'add-emp': return openAddStaffModal();
+      case 'import-emp': return el('empImportFile').click();
+      case 'apply-import': return applyEmployeeImport();
+      case 'copy-import-pins': return copyText(el('importPinsText').value, 'PINs copied. Share each one privately.');
       case 'reset-pin': return openResetPinModal(id);
       case 'copy-welcome': return copyText(el('welcomeText').value, 'Login message copied.');
       case 'delete-emp': return deleteEmployee(id);
@@ -2754,6 +2882,7 @@
     el('adminStatusFilter').addEventListener('change', renderAdminDashboard);
     el('staffSearchInput').addEventListener('input', renderStaffView);
     el('staffRoleFilter').addEventListener('change', renderStaffView);
+    el('empImportFile').addEventListener('change', (e) => { importEmployeesCsv(e.target.files[0]); e.target.value = ''; });
   }
 
   window.addEventListener('DOMContentLoaded', async () => {
