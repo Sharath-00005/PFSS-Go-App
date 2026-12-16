@@ -64,4 +64,739 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem); }
-    .pt-safe { padding-top: env(safe-area-inset-top,
+    .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-warmgray text-obsidian-900 min-h-screen antialiased selection:bg-gold-500/30">
+
+  <!-- Hidden file input for custom logo preview -->
+  <input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleLogoUpload(event)" />
+
+  <!-- =======================================================================
+       1. LOGIN SCREEN (EMPLOYEE LOGIN + ADMIN PIN LOCK)
+       ======================================================================= -->
+  <div id="loginScreen" class="min-h-screen bg-obsidian-950 text-white flex flex-col justify-center items-center px-4 py-8">
+    <div class="w-full max-w-md space-y-6">
+
+      <!-- Brand Crest Hero -->
+      <div class="text-center space-y-3">
+        <div class="relative inline-flex items-center justify-center">
+          <div class="w-28 h-28 rounded-full bg-obsidian-900 border-2 border-gold-500/70 shadow-2xl shadow-gold-500/10 flex items-center justify-center overflow-hidden p-1.5">
+            <img id="loginLogoImg" src="./icon-512.png" alt="Public Force Security Services"
+              class="w-full h-full object-contain rounded-full"
+              onerror="handleBrandImgError(this, 'loginLogoFallback')" />
+            <div id="loginLogoFallback" class="hidden w-full h-full rounded-full bg-obsidian-800 border border-gold-500/50 flex flex-col items-center justify-center text-center p-2">
+              <span class="text-xl font-black tracking-tight text-gold-500 leading-none">PFSS</span>
+              <span class="text-[8px] font-bold uppercase tracking-widest text-stone-300 mt-1">Public Force</span>
+            </div>
+          </div>
+          <button type="button" id="btnLoadLogoQuick" onclick="triggerLogoPicker()" title="Preview your icon-512.png"
+            class="hidden absolute -bottom-2 px-2.5 py-1 rounded-full bg-gold-500 text-obsidian-950 text-[10px] font-extrabold shadow-md hover:bg-gold-400 transition">
+            Load icon-512.png
+          </button>
+        </div>
+
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">PUBLIC FORCE</h1>
+          <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-gold-500">Security Services</p>
+          <p class="text-[11px] text-stone-400 mt-1">GeoAttend • Workforce Attendance &amp; Shift Portal</p>
+        </div>
+      </div>
+
+      <!-- Auth Card -->
+      <div class="bg-obsidian-900 border border-white/10 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5">
+
+        <!-- Mode Switcher -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-obsidian-950 border border-white/10">
+          <button type="button" id="tabBtnEmpLogin" onclick="setLoginMode('employee')"
+            class="min-h-[46px] rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-gold-500 text-obsidian-950 shadow">
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+            <span>Employee Login</span>
+          </button>
+          <button type="button" id="tabBtnAdminLogin" onclick="setLoginMode('admin')"
+            class="min-h-[46px] rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-stone-400 hover:text-white">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Admin / Supervisor</span>
+          </button>
+        </div>
+
+        <!-- Employee Login Form -->
+        <form id="employeeLoginForm" onsubmit="handleEmployeeLogin(event)" class="space-y-4">
+          <div>
+            <label for="empLoginIdentifier" class="block text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-1.5">
+              Employee ID or Mobile Number
+            </label>
+            <input id="empLoginIdentifier" type="text" autocomplete="username" placeholder="e.g. PFSS-101 or 9845022101"
+              class="w-full min-h-[48px] rounded-xl bg-obsidian-800 border border-white/15 px-3.5 text-white placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+
+          <div>
+            <label for="empLoginPin" class="block text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-1.5">
+              4-Digit PIN
+            </label>
+            <input id="empLoginPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+              class="w-full min-h-[48px] rounded-xl bg-obsidian-800 border border-white/15 px-3.5 text-white tracking-[0.4em] font-bold placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+
+          <button type="submit"
+            class="w-full min-h-[52px] rounded-2xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-black text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-gold-500/20 transition active:scale-[0.98]">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>Sign In to Field App</span>
+          </button>
+
+          <!-- Quick Demo Login Drawer -->
+          <div id="quickDemoDrawerWrap" class="pt-1">
+            <button type="button" onclick="toggleQuickDemoDrawer()"
+              class="w-full py-2.5 rounded-xl bg-obsidian-800/70 hover:bg-obsidian-800 border border-white/10 text-xs font-bold text-gold-400 flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+              <span>Quick Demo Login (1-Tap Test)</span>
+              <i id="quickDemoChevron" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>
+            </button>
+            <div id="quickDemoList" class="hidden mt-2.5 space-y-2 max-h-56 overflow-y-auto pr-0.5"></div>
+          </div>
+        </form>
+
+        <!-- Admin PIN Form -->
+        <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="hidden space-y-4">
+          <div class="rounded-2xl bg-obsidian-800/80 border border-gold-500/25 p-3.5 flex items-start gap-2.5 text-xs text-stone-300">
+            <i data-lucide="lock" class="w-4 h-4 text-gold-500 shrink-0 mt-0.5"></i>
+            <div>
+              <div class="font-bold text-white">Supervisor &amp; HR Console</div>
+              <p class="text-stone-400 text-[11px] mt-0.5">Default PIN is <span class="font-mono font-bold text-gold-400">1234</span>. Changeable inside Settings.</p>
+            </div>
+          </div>
+
+          <div>
+            <label for="adminPinInput" class="block text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-1.5">
+              Enter 4-Digit Admin PIN
+            </label>
+            <input id="adminPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+              class="w-full min-h-[52px] rounded-xl bg-obsidian-800 border border-white/15 px-4 text-center text-white text-xl tracking-[0.6em] font-black placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+
+          <button type="submit"
+            class="w-full min-h-[52px] rounded-2xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-black text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-gold-500/20 transition active:scale-[0.98]">
+            <i data-lucide="unlock" class="w-4 h-4"></i>
+            <span>Unlock Admin Console</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Footer Helper -->
+      <div class="flex items-center justify-between text-[11px] text-stone-400 px-1">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+          <span>Your Safety, Our Mission</span>
+        </span>
+        <button type="button" onclick="openInstallModal()" class="text-gold-400 font-bold hover:underline flex items-center gap-1">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+          <span>Install on Phone</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       2. MAIN AUTHENTICATED APP SHELL
+       ======================================================================= -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col">
+
+    <!-- Sticky Compact Top Header -->
+    <header class="sticky top-0 z-30 bg-obsidian-900 text-white border-b border-gold-500/25 pt-safe shadow-md">
+      <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+        <!-- Brand & Live Clock -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-obsidian-800 border border-gold-500/60 flex items-center justify-center overflow-hidden shrink-0">
+            <img id="headerLogoImg" src="./icon-192.png" alt="PFSS"
+              class="w-full h-full object-contain"
+              onerror="handleBrandImgError(this, 'headerLogoFallback')" />
+            <span id="headerLogoFallback" class="hidden text-[10px] font-black text-gold-500">PFSS</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-black text-sm tracking-tight text-white truncate">PFSS GeoAttend</span>
+              <span id="headerRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-gold-500/20 text-gold-400 border border-gold-500/30 shrink-0">ADMIN</span>
+            </div>
+            <div id="headerLiveClock" class="text-[11px] text-stone-400 font-medium truncate">Loading time...</div>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation (hidden on mobile) -->
+        <nav id="desktopNav" class="hidden md:flex items-center gap-1"></nav>
+
+        <!-- Right Actions: Cloud Sync + Install App + Logout -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" id="headerCloudBadge" onclick="handleHeaderSyncClick()" title="Cloud Sync Status"
+            class="min-h-[40px] px-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/15 text-stone-300 text-[11px] font-bold flex items-center gap-1.5 transition active:scale-95">
+            <span id="headerCloudDot" class="w-2 h-2 rounded-full bg-stone-400"></span>
+            <span id="headerCloudText" class="hidden sm:inline">Local</span>
+          </button>
+
+          <button type="button" onclick="openInstallModal()" title="Install on Phone"
+            class="min-h-[40px] px-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/15 text-gold-400 text-xs font-bold flex items-center gap-1.5 transition active:scale-95">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span class="hidden lg:inline">Install</span>
+          </button>
+
+          <button type="button" onclick="handleLogout()" title="Sign Out"
+            class="min-h-[40px] px-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/30 text-red-300 text-xs font-bold flex items-center gap-1.5 transition active:scale-95">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Exit</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 pt-4 pb-24 md:pb-10">
+
+      <!-- ===================================================================
+           EMPLOYEE VIEW 1: CHECK-IN (FIELD APP)
+           =================================================================== -->
+      <section id="view-emp-checkin" class="hidden max-w-xl mx-auto space-y-4">
+        <!-- Employee Profile Strip -->
+        <div class="bg-obsidian-900 text-white rounded-2xl p-4 border border-gold-500/30 shadow-md flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="empAvatarInitials" class="w-12 h-12 rounded-2xl bg-gold-500 text-obsidian-950 font-black text-base flex items-center justify-center shrink-0">
+              EMP
+            </div>
+            <div class="min-w-0">
+              <div id="empHeaderName" class="font-extrabold text-base truncate">Employee Name</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                <span id="empHeaderRole" class="px-2 py-0.5 rounded-md bg-gold-500/20 text-gold-400 text-[10px] font-extrabold uppercase">Role</span>
+                <span id="empHeaderId" class="text-[11px] font-mono text-stone-400">PFSS-101</span>
+              </div>
+            </div>
+          </div>
+          <div id="empDutyStatusPill" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-stone-800 text-stone-300 shrink-0">
+            Off Duty
+          </div>
+        </div>
+
+        <!-- Active Shift Banner (Visible only when checked in) -->
+        <div id="empActiveShiftCard" class="hidden bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">
+                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                <span>ON DUTY NOW</span>
+              </div>
+              <h2 id="activeShiftSite" class="text-lg font-black text-obsidian-900 mt-1.5">Site Name</h2>
+              <p id="activeShiftDetails" class="text-xs text-stone-600 font-medium">Shift Details</p>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-stone-500">Elapsed</div>
+              <div id="activeShiftTimer" class="text-2xl font-black font-mono text-emerald-700">00:00:00</div>
+            </div>
+          </div>
+
+          <div id="activeShiftMeta" class="grid grid-cols-2 gap-2 text-xs"></div>
+
+          <button type="button" onclick="handleEmployeeCheckOut()"
+            class="w-full min-h-[54px] rounded-2xl bg-[#DC2626] hover:bg-red-700 text-white font-black text-base tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-red-600/20 transition active:scale-[0.98]">
+            <i data-lucide="log-out" class="w-5 h-5"></i>
+            <span>CHECK OUT (END SHIFT)</span>
+          </button>
+        </div>
+
+        <!-- Check-In Flow (Visible when NOT checked in) -->
+        <div id="empCheckInFlow" class="space-y-4">
+
+          <!-- Step 1: Site & Shift Selection -->
+          <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-black uppercase tracking-wider text-stone-500">1. Site &amp; Shift</h3>
+              <span id="checkinScheduleBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-stone-100 text-stone-600">Checking...</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="empSiteSelect" class="block text-[11px] font-bold text-stone-500 mb-1">Client Site</label>
+                <select id="empSiteSelect" onchange="onEmpSiteOrShiftChange()"
+                  class="w-full min-h-[48px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-bold text-obsidian-900 focus:outline-none focus:ring-2 focus:ring-gold-500"></select>
+              </div>
+              <div>
+                <label for="empShiftSelect" class="block text-[11px] font-bold text-stone-500 mb-1">Shift Timing</label>
+                <select id="empShiftSelect" onchange="onEmpSiteOrShiftChange()"
+                  class="w-full min-h-[48px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-bold text-obsidian-900 focus:outline-none focus:ring-2 focus:ring-gold-500"></select>
+              </div>
+            </div>
+
+            <div id="empDutyNoteBox" class="hidden rounded-xl bg-gold-100/70 border border-gold-500/40 px-3 py-2 text-xs text-obsidian-900 flex items-center gap-2">
+              <i data-lucide="clipboard-list" class="w-4 h-4 text-gold-600 shrink-0"></i>
+              <span id="empDutyNoteText" class="font-semibold"></span>
+            </div>
+
+            <div class="flex items-center justify-between text-xs pt-1 border-t border-stone-100">
+              <span class="text-stone-500 font-medium">Punctuality Status:</span>
+              <span id="checkinPunctualityBadge" class="font-extrabold text-emerald-700">On Time</span>
+            </div>
+          </div>
+
+          <!-- Step 2: GPS Geofence Verification -->
+          <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-black uppercase tracking-wider text-stone-500">2. GPS Geofence Verification</h3>
+              <span id="gpsRadiusTag" class="text-[11px] font-bold text-stone-500">Radius: 150m</span>
+            </div>
+
+            <button type="button" id="btnGetRealGps" onclick="requestRealDeviceGps()"
+              class="w-full min-h-[50px] rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/40 font-extrabold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
+              <i data-lucide="crosshair" class="w-4 h-4"></i>
+              <span>Get My GPS Location</span>
+            </button>
+
+            <!-- Live Geofence Status Banner -->
+            <div id="gpsStatusBanner" class="rounded-xl p-3.5 border bg-stone-50 border-stone-200 flex items-center gap-3">
+              <div id="gpsStatusIconWrap" class="w-10 h-10 rounded-xl bg-stone-200 text-stone-600 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div id="gpsStatusTitle" class="text-sm font-extrabold text-obsidian-900">Location Not Verified Yet</div>
+                <div id="gpsStatusSub" class="text-xs text-stone-500">Tap "Get My GPS Location" to verify site geofence.</div>
+              </div>
+            </div>
+
+            <!-- Supervisor Override Box (only visible when outside geofence) -->
+            <div id="overrideBox" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-3.5 space-y-2.5">
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input id="overrideToggle" type="checkbox" onchange="updateCheckInButtonState()" class="w-5 h-5 rounded accent-amber-600" />
+                <span class="text-xs font-extrabold text-amber-900">Supervisor Override (Outside Geofence)</span>
+              </label>
+              <input id="overrideNoteInput" type="text" oninput="updateCheckInButtonState()"
+                placeholder="Mandatory reason (e.g. Approved by Site Supervisor)"
+                class="w-full min-h-[44px] rounded-xl border border-amber-300 bg-white px-3 text-xs text-obsidian-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+
+            <!-- Collapsible Demo GPS Simulator & Radar -->
+            <div id="demoSimulatorWrapper" class="pt-1 border-t border-stone-100">
+              <button type="button" onclick="toggleSimulatorDrawer()"
+                class="w-full py-2 flex items-center justify-between text-xs font-bold text-stone-500 hover:text-obsidian-900">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="radar" class="w-4 h-4 text-gold-600"></i>
+                  <span>Demo GPS Simulator &amp; Radar</span>
+                </span>
+                <i id="simChevron" data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+              </button>
+
+              <div id="simulatorDrawer" class="hidden mt-3 space-y-3">
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" onclick="simulatePresetDistance(18)"
+                    class="min-h-[40px] rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold">
+                    Inside (18m)
+                  </button>
+                  <button type="button" onclick="simulatePresetDistance(120)"
+                    class="min-h-[40px] rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-extrabold">
+                    Near Edge
+                  </button>
+                  <button type="button" onclick="simulatePresetDistance(380)"
+                    class="min-h-[40px] rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[11px] font-extrabold">
+                    Outside (380m)
+                  </button>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-[11px] font-bold text-stone-500 mb-1">
+                    <span>Simulated Distance</span>
+                    <span id="simSliderLabel" class="font-mono text-obsidian-900">0m</span>
+                  </div>
+                  <input id="simDistanceSlider" type="range" min="0" max="500" value="0" oninput="simulatePresetDistance(Number(this.value))"
+                    class="w-full accent-gold-600" />
+                </div>
+
+                <div class="relative rounded-2xl overflow-hidden border border-stone-200 bg-obsidian-950">
+                  <canvas id="radarCanvas" class="w-full h-48 block touch-none cursor-crosshair"></canvas>
+                  <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[10px] text-stone-300 pointer-events-none px-1">
+                    <span>Tap or drag on radar</span>
+                    <span id="radarCoordsLabel" class="font-mono text-gold-400"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Selfie / Digital Badge Proof -->
+          <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-black uppercase tracking-wider text-stone-500">3. Presence Proof</h3>
+              <span id="selfieReqLabel" class="text-[11px] font-bold text-stone-500">Optional</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="openCameraSelfie()"
+                class="min-h-[46px] rounded-xl bg-warmgray hover:bg-stone-200/70 border border-stone-300 text-obsidian-900 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="camera" class="w-4 h-4 text-gold-600"></i>
+                <span>Live Selfie</span>
+              </button>
+              <button type="button" onclick="generateDigitalBadgeStamp()"
+                class="min-h-[46px] rounded-xl bg-warmgray hover:bg-stone-200/70 border border-stone-300 text-obsidian-900 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="badge-check" class="w-4 h-4 text-gold-600"></i>
+                <span>Digital Badge</span>
+              </button>
+            </div>
+
+            <!-- Live Camera Preview -->
+            <div id="cameraContainer" class="hidden space-y-2">
+              <video id="cameraVideo" autoplay playsinline muted class="w-full rounded-xl bg-black max-h-60 object-cover"></video>
+              <div class="flex gap-2">
+                <button type="button" onclick="captureSelfieFrame()"
+                  class="flex-1 min-h-[44px] rounded-xl bg-emerald-600 text-white text-xs font-extrabold">
+                  Capture Photo
+                </button>
+                <button type="button" onclick="stopCamera()"
+                  class="min-h-[44px] px-4 rounded-xl bg-stone-200 text-stone-700 text-xs font-bold">
+                  Cancel
+                </button>
+              </div>
+            </div>
+
+            <!-- Captured Proof Preview -->
+            <div id="capturedProofPreview" class="hidden flex items-center justify-between gap-3 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img id="capturedProofImg" src="" alt="Proof" class="w-12 h-12 rounded-lg object-cover border border-emerald-300 bg-obsidian-900 shrink-0" />
+                <div class="min-w-0">
+                  <div id="capturedProofLabel" class="text-xs font-extrabold text-emerald-900 truncate">Photo Attached</div>
+                  <div class="text-[11px] text-emerald-700">Timestamped &amp; ready</div>
+                </div>
+              </div>
+              <button type="button" onclick="clearCapturedProof()" class="p-2 text-stone-500 hover:text-red-600">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Big CHECK IN Button -->
+          <button type="button" id="btnEmployeeCheckIn" onclick="handleEmployeeCheckIn()" disabled
+            class="w-full min-h-[56px] rounded-2xl bg-[#16A34A] disabled:bg-stone-300 disabled:text-stone-500 hover:bg-green-700 text-white font-black text-base tracking-wide flex items-center justify-center gap-2 shadow-lg transition active:scale-[0.98]">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            <span>CHECK IN</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           EMPLOYEE VIEW 2: MY SHIFTS
+           =================================================================== -->
+      <section id="view-emp-shifts" class="hidden max-w-xl mx-auto space-y-4">
+        <div>
+          <h2 class="text-lg font-black text-obsidian-900">My Assigned Shifts</h2>
+          <p class="text-xs text-stone-500">Your scheduled sites, timings, and post instructions.</p>
+        </div>
+        <div id="empShiftsList" class="space-y-3"></div>
+      </section>
+
+      <!-- ===================================================================
+           EMPLOYEE VIEW 3: MY HISTORY
+           =================================================================== -->
+      <section id="view-emp-history" class="hidden max-w-xl mx-auto space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-black text-obsidian-900">My Attendance History</h2>
+            <p class="text-xs text-stone-500">Your recent check-ins, hours worked, and verification status.</p>
+          </div>
+          <div id="empTotalHoursPill" class="px-3 py-1.5 rounded-xl bg-obsidian-900 text-gold-400 text-xs font-extrabold">
+            0.0 hrs
+          </div>
+        </div>
+        <div id="empHistoryList" class="space-y-3"></div>
+      </section>
+
+      <!-- ===================================================================
+           ADMIN VIEW 1: ATTENDANCE DASHBOARD
+           =================================================================== -->
+      <section id="view-admin-dashboard" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-obsidian-900">Attendance Dashboard</h2>
+            <p class="text-xs text-stone-500">Live multi-department field monitoring &amp; payroll export.</p>
+          </div>
+          <button type="button" onclick="exportLogsToCsv()"
+            class="min-h-[44px] px-4 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/40 text-xs font-extrabold flex items-center gap-2 transition active:scale-95">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>Export Payroll CSV</span>
+          </button>
+        </div>
+
+        <!-- 2x2 KPI Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-stone-500">On Duty Now</div>
+            <div id="kpiOnDuty" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Today's Punches</div>
+            <div id="kpiTodayTotal" class="text-2xl sm:text-3xl font-black text-obsidian-900 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Late / Overrides</div>
+            <div id="kpiExceptions" class="text-2xl sm:text-3xl font-black text-amber-600 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Total Hours</div>
+            <div id="kpiTotalHours" class="text-2xl sm:text-3xl font-black text-obsidian-900 mt-1">0.0h</div>
+          </div>
+        </div>
+
+        <!-- Department Headcount Filter Pills -->
+        <div id="deptHeadcountPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Search & Filters -->
+        <div class="bg-white rounded-2xl p-3.5 border border-stone-200 shadow-sm grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <input id="adminSearchInput" type="search" oninput="renderAdminDashboard()" placeholder="Search employee, ID, site..."
+            class="w-full min-h-[44px] rounded-xl border border-stone-300 bg-warmgray px-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          <select id="adminSiteFilter" onchange="renderAdminDashboard()"
+            class="w-full min-h-[44px] rounded-xl border border-stone-300 bg-warmgray px-3 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-gold-500"></select>
+          <select id="adminStatusFilter" onchange="renderAdminDashboard()"
+            class="w-full min-h-[44px] rounded-xl border border-stone-300 bg-warmgray px-3 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-gold-500">
+            <option value="all">All Statuses</option>
+            <option value="active">On Duty Only</option>
+            <option value="completed">Completed Shifts</option>
+            <option value="late">Late Arrivals</option>
+            <option value="override">Supervisor Overrides</option>
+          </select>
+          <button type="button" onclick="resetAdminFilters()"
+            class="min-h-[44px] rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition">
+            Reset Filters
+          </button>
+        </div>
+
+        <!-- Logs List -->
+        <div id="adminLogsContainer" class="space-y-3"></div>
+      </section>
+
+      <!-- ===================================================================
+           ADMIN VIEW 2: SHIFT ROSTER & GUARD/STAFF ASSIGNMENT
+           =================================================================== -->
+      <section id="view-admin-roster" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-obsidian-900">Shift Roster &amp; Assignments</h2>
+            <p class="text-xs text-stone-500">Assign security guards, housekeeping, technicians &amp; staff to specific sites and shifts.</p>
+          </div>
+          <button type="button" onclick="openAssignShiftModal()"
+            class="min-h-[44px] px-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-obsidian-950 text-xs font-black flex items-center gap-1.5 shadow-sm transition active:scale-95">
+            <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+            <span>Assign Employee</span>
+          </button>
+        </div>
+
+        <div id="rosterListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- ===================================================================
+           ADMIN VIEW 3: SITES, GEOFENCES & PER-SITE SHIFT TIMINGS
+           =================================================================== -->
+      <section id="view-admin-sites" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-obsidian-900">Client Sites &amp; Shift Timings</h2>
+            <p class="text-xs text-stone-500">Manage geofence radius, GPS coordinates, and custom shift timings per site.</p>
+          </div>
+          <button type="button" onclick="openAddSiteModal()"
+            class="min-h-[44px] px-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-obsidian-950 text-xs font-black flex items-center gap-1.5 shadow-sm transition active:scale-95">
+            <i data-lucide="map-pin-plus" class="w-4 h-4"></i>
+            <span>Add Client Site</span>
+          </button>
+        </div>
+
+        <div id="sitesListContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ===================================================================
+           ADMIN VIEW 4: STAFF DIRECTORY
+           =================================================================== -->
+      <section id="view-admin-staff" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-obsidian-900">Staff Directory</h2>
+            <p class="text-xs text-stone-500">Manage employees across all departments &amp; share WhatsApp login credentials.</p>
+          </div>
+          <button type="button" onclick="openAddStaffModal()"
+            class="min-h-[44px] px-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-obsidian-950 text-xs font-black flex items-center gap-1.5 shadow-sm transition active:scale-95">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>Add Employee</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="staffSearchInput" type="search" oninput="renderStaffView()" placeholder="Search by name, ID, phone, role..."
+            class="flex-1 min-h-[44px] rounded-xl border border-stone-300 bg-white px-3.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          <select id="staffRoleFilter" onchange="renderStaffView()"
+            class="sm:w-56 min-h-[44px] rounded-xl border border-stone-300 bg-white px-3 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-gold-500"></select>
+        </div>
+
+        <div id="staffListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </section>
+
+      <!-- ===================================================================
+           ADMIN VIEW 5: SETTINGS (CLOUD SYNC, LOGO, SECURITY, INSTALL GUIDE)
+           =================================================================== -->
+      <section id="view-admin-settings" class="hidden space-y-4">
+        <div>
+          <h2 class="text-xl font-black text-obsidian-900">App &amp; Cloud Settings</h2>
+          <p class="text-xs text-stone-500">Configure live Firebase sync, branding, production rules, and Admin PIN.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- LEFT COLUMN: Cloud Database + Company Logo -->
+          <div class="space-y-4">
+            <!-- Free Cloud Database Sync (Firebase Realtime DB) Card -->
+            <div class="bg-white rounded-2xl shadow-sm border-2 border-gold-500/40 p-4 sm:p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-obsidian-900 text-gold-500 flex items-center justify-center border border-gold-500/30">
+                    <i data-lucide="database" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-base font-extrabold text-obsidian-900">Free Cloud Database Sync</h3>
+                    <p class="text-xs text-stone-500">Sync all employee phones &amp; Admin live via Firebase (Free)</p>
+                  </div>
+                </div>
+                <span id="settingsCloudPill" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-stone-100 text-stone-600 shrink-0">Local Only</span>
+              </div>
+
+              <div class="space-y-2.5">
+                <label for="cloudDbUrlInput" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                  Firebase Realtime Database URL
+                </label>
+                <input id="cloudDbUrlInput" type="url" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app"
+                  class="w-full min-h-[48px] rounded-xl border border-stone-300 bg-warmgray px-3.5 font-mono text-xs text-obsidian-900 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white" />
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="connectCloudDatabase()"
+                    class="flex-1 min-h-[46px] px-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-obsidian-950 text-xs font-black flex items-center justify-center gap-1.5 transition active:scale-95">
+                    <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+                    <span>Connect &amp; Sync Now</span>
+                  </button>
+                  <button type="button" id="btnCopyEmployeeLink" onclick="copyShareableCloudLink()"
+                    class="hidden min-h-[46px] px-3.5 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 border border-gold-500/40 text-xs font-extrabold flex items-center justify-center gap-1.5 transition active:scale-95">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>Copy Employee Link</span>
+                  </button>
+                  <button type="button" id="btnDisconnectCloud" onclick="disconnectCloudDatabase()"
+                    class="hidden min-h-[46px] px-3 rounded-xl bg-red-50 hover:bg-red-100 text-[#DC2626] border border-red-200 text-xs font-bold transition">
+                    Disconnect
+                  </button>
+                </div>
+                <p id="cloudLastSyncText" class="text-[11px] text-stone-500"></p>
+              </div>
+
+              <div class="rounded-xl bg-warmgray border border-stone-200 p-3.5 text-xs text-stone-700 space-y-1.5">
+                <div class="font-extrabold text-obsidian-900">Quick 2-Minute Free Firebase Setup:</div>
+                <ol class="list-decimal list-inside space-y-1 leading-relaxed">
+                  <li>Go to <strong>console.firebase.google.com</strong> → <strong>Add project</strong>.</li>
+                  <li>Click <strong>Build → Realtime Database → Create Database</strong>.</li>
+                  <li>Select Singapore region, pick <strong>Start in test mode</strong>, and click <strong>Enable</strong>.</li>
+                  <li>Copy the <code class="font-mono text-obsidian-900">https://...firebasedatabase.app</code> URL and paste it above.</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Company Logo Manager Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 sm:p-5 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-full bg-obsidian-900 border-2 border-gold-500/60 flex items-center justify-center overflow-hidden p-1 shrink-0">
+                  <img id="settingsLogoImg" src="./icon-512.png" alt="PFSS Crest"
+                    class="w-full h-full object-contain rounded-full"
+                    onerror="handleBrandImgError(this, 'settingsLogoFallback')" />
+                  <span id="settingsLogoFallback" class="hidden text-xs font-black text-gold-500">PFSS</span>
+                </div>
+                <div>
+                  <h3 class="text-base font-extrabold text-obsidian-900">Company Crest &amp; App Icons</h3>
+                  <p class="text-xs text-stone-500">Uses <code class="font-mono">icon-512.png</code> &amp; <code class="font-mono">icon-192.png</code> automatically on GitHub Pages.</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="triggerLogoPicker()"
+                  class="flex-1 min-h-[44px] px-4 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 text-xs font-extrabold flex items-center justify-center gap-1.5">
+                  <i data-lucide="upload" class="w-4 h-4"></i>
+                  <span>Upload / Preview Logo</span>
+                </button>
+                <button type="button" onclick="resetCompanyLogo()"
+                  class="min-h-[44px] px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">
+                  Reset to icon-512.png
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Production Controls + Admin PIN + Phone Install -->
+          <div class="space-y-4">
+            <!-- Production Field Controls -->
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 sm:p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-extrabold text-obsidian-900">Field App Controls</h3>
+                <button type="button" onclick="enableLiveProductionMode()"
+                  class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold transition">
+                  Go Live Mode
+                </button>
+              </div>
+
+              <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-warmgray border border-stone-200 cursor-pointer">
+                <div>
+                  <div class="text-xs font-extrabold text-obsidian-900">Hide Demo GPS Simulator &amp; Quick Login</div>
+                  <div class="text-[11px] text-stone-500">Turn ON for live deployment so guards must use real GPS &amp; PIN.</div>
+                </div>
+                <input id="settingHideSimulator" type="checkbox" onchange="saveProductionSettings()" class="w-5 h-5 accent-obsidian-900 shrink-0" />
+              </label>
+
+              <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-warmgray border border-stone-200 cursor-pointer">
+                <div>
+                  <div class="text-xs font-extrabold text-obsidian-900">Mandatory Live Selfie / Badge on Check-In</div>
+                  <div class="text-[11px] text-stone-500">Requires photo or digital badge proof before Check-In activates.</div>
+                </div>
+                <input id="settingMandatorySelfie" type="checkbox" onchange="saveProductionSettings()" class="w-5 h-5 accent-obsidian-900 shrink-0" />
+              </label>
+            </div>
+
+            <!-- Admin PIN Change -->
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 sm:p-5 space-y-3">
+              <h3 class="text-base font-extrabold text-obsidian-900">Change Admin PIN</h3>
+              <div class="flex gap-2">
+                <input id="newAdminPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="New 4-digit PIN"
+                  class="flex-1 min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3.5 font-mono font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-gold-500" />
+                <button type="button" onclick="updateAdminPin()"
+                  class="min-h-[46px] px-5 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 text-xs font-extrabold">
+                  Update PIN
+                </button>
+              </div>
+            </div>
+
+            <!-- Phone Install Guide Shortcut -->
+            <div class="bg-obsidian-900 text-white rounded-2xl p-4 sm:p-5 border border-gold-500/30 space-y-2.5">
+              <div class="flex items-center gap-2 text-gold-400 font-extrabold text-sm">
+                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                <span>Install on Employees' Phones</span>
+              </div>
+              <p class="text-xs text-stone-300 leading-relaxed">
+                Host this file as <code class="font-mono text-gold-400">index.html</code> alongside <code class="font-mono text-gold-400">icon-192.png</code> and <code class="font-mono text-gold-400">icon-512.png</code> on GitHub Pages, then share the link on WhatsApp.
+              </p>
+              <button type="button" onclick="openInstallModal()"
+                class="min-h-[42px] px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-black">
+                View Android &amp; iPhone Steps
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation -->
+    <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-obsidian-900 border-t border-gold-500/25 pb-safe px-1 pt-1.5 shadow-2xl">
+      <div id="mobileBottomNavInner" class="grid gap-1 max-w-lg mx-auto"></div>
+    </nav>
+  </div>
+
+  <!-- =======================================================================
+       3. UNIVERSAL BOTTOM-SHEET / CENTER MODAL
+       ======================================================================= -->
+  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+    onclick="if(event.target===this) closeModal()">
+    <div id="modalCard" class="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col animate-slide-up overflow-hidden">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between gap-2 shrink-0">
+        <h3 id="modalTitle" class="text-base font-black text-obsidian-900">Modal</h3>
+        <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600">
