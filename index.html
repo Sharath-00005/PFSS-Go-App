@@ -2,382 +2,66 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GeoAttend — GPS Geofence &amp; Shift Roster</title>
-
-  <!-- Mobile PWA Meta Tags for Home Screen Installation -->
-  <meta name="theme-color" content="#0b132b" />
-  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#141518" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="GeoAttend" />
+  <meta name="apple-mobile-web-app-title" content="PFSS GeoAttend" />
+  <title>Public Force Security Services — GeoAttend</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Official Supabase JS Client (Supports sb_publishable_* keys) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- App Icons (Place icon-192.png and icon-512.png in the same GitHub folder) -->
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
+
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
           colors: {
-            navy: {
-              900: '#0b132b',
-              800: '#1c2541',
-              700: '#273459',
-            }
-          }
-        }
-      }
+            obsidian: {
+              950: '#0D0E10',
+              900: '#141518',
+              800: '#1E2025',
+              700: '#2A2D34',
+            },
+            gold: {
+              100: '#FBF3DC',
+              300: '#F2D58A',
+              400: '#ECC768',
+              500: '#E5B853',
+              600: '#D4A13B',
+            },
+            warmgray: '#F6F5F1',
+          },
+        },
+      },
     };
   </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
-    @keyframes radar-pulse {
-      0% { transform: scale(0.95); opacity: 0.7; }
-      70% { transform: scale(1.06); opacity: 0.15; }
-      100% { transform: scale(0.95); opacity: 0.7; }
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F6F5F1;
+      color: #141518;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
     }
-    .radar-ring-pulse {
-      transform-origin: center;
-      animation: radar-pulse 2.8s ease-in-out infinite;
-    }
-    @keyframes spin-slow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .radar-sweep {
-      transform-origin: 150px 150px;
-      animation: spin-slow 6s linear infinite;
-    }
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 8px;
-      border-radius: 9999px;
-      background: #e2e8f0;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      margin-top: -6px;
-      background-color: #0f172a;
-      height: 20px;
-      width: 20px;
-      border-radius: 9999px;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
-    }
-    .tab-active {
-      background-color: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
+    input, select, textarea {
+      font-size: 16px !important; /* Prevents iOS Safari auto-zoom */
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
-</head>
-<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
-
-  <!-- ==================== TOP NAVIGATION BAR ==================== -->
-  <header class="bg-navy-900 text-white shadow-lg sticky top-0 z-40 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
-        <!-- Brand Logo & Mobile Clock -->
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-md shadow-emerald-900/40 shrink-0">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
-                <circle cx="12" cy="11" r="2.2" fill="currentColor" />
-              </svg>
-            </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h1 class="text-lg font-extrabold tracking-tight leading-none">GeoAttend</h1>
-                <span id="dbStatusBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">Connecting...</span>
-              </div>
-              <p class="text-xs text-slate-400 mt-0.5">GPS Geofence &amp; Shift Roster</p>
-            </div>
-          </div>
-
-          <!-- Live Clock (Mobile) -->
-          <div class="lg:hidden text-right">
-            <div id="headerClockMobile" class="text-xs font-mono font-semibold text-emerald-300">--:--:--</div>
-            <div id="headerDateMobile" class="text-[10px] text-slate-400"></div>
-          </div>
-        </div>
-
-        <!-- 4-Tab View Switcher -->
-        <nav class="flex items-center bg-navy-800/90 p-1 rounded-xl border border-slate-700/70 overflow-x-auto no-scrollbar gap-1" aria-label="Primary views">
-          <button type="button" onclick="switchTab('checkin')" id="tab-checkin"
-            class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-            <span>Guard Check-In</span>
-          </button>
-
-          <button type="button" onclick="switchTab('roster')" id="tab-roster"
-            class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            <span>Shift Roster</span>
-          </button>
-
-          <button type="button" onclick="switchTab('admin')" id="tab-admin"
-            class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            <span>Admin Dashboard</span>
-            <span id="navOnDutyBadge" class="ml-0.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500 text-white">0</span>
-          </button>
-
-          <button type="button" onclick="switchTab('sites')" id="tab-sites"
-            class="tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span>Sites &amp; Geofences</span>
-          </button>
-        </nav>
-
-        <!-- Live Clock (Desktop) -->
-        <div class="hidden lg:flex items-center gap-3 text-right shrink-0">
-          <div>
-            <div id="headerClockDesktop" class="text-sm font-mono font-bold text-emerald-300 tracking-wide">--:--:--</div>
-            <div id="headerDateDesktop" class="text-[11px] text-slate-400"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-
-    <!-- ================================================================ -->
-    <!-- TAB 1: GUARD CHECK-IN (FIELD VIEW)                               -->
-    <!-- ================================================================ -->
-    <section id="view-checkin" class="space-y-6">
-      <!-- Active Shift Banner -->
-      <div id="activeShiftBanner" class="hidden rounded-2xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 text-white p-5 shadow-lg border border-emerald-500/40">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="flex items-start gap-3.5">
-            <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-              <span class="relative flex h-3.5 w-3.5">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-white"></span>
-              </span>
-            </div>
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">On Duty — Active Shift</span>
-                <span id="activeShiftPunctualityPill" class="text-xs font-bold uppercase tracking-wider bg-white/25 px-2.5 py-0.5 rounded-full">On-Time</span>
-                <span id="activeShiftReliefPill" class="hidden text-xs font-bold uppercase tracking-wider bg-sky-400 text-slate-900 px-2.5 py-0.5 rounded-full">Relief Duty</span>
-                <span id="activeShiftOverridePill" class="hidden text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full">Supervisor Override</span>
-              </div>
-              <h2 id="activeShiftTitle" class="text-lg sm:text-xl font-bold mt-1">Guard Name at Site</h2>
-              <p id="activeShiftMeta" class="text-xs sm:text-sm text-emerald-100 mt-0.5">Shift details...</p>
-            </div>
-          </div>
-          <div class="flex items-center justify-between md:justify-end gap-4 bg-black/15 rounded-xl px-4 py-3">
-            <div>
-              <div class="text-[11px] uppercase tracking-wider text-emerald-100 font-semibold">Elapsed Time</div>
-              <div id="activeShiftTimer" class="text-2xl sm:text-3xl font-mono font-extrabold tracking-tight">00:00:00</div>
-            </div>
-            <button type="button" onclick="handleCheckOut()"
-              class="px-5 py-3 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 font-bold text-sm shadow-md transition-all active:scale-95 flex items-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-              </svg>
-              Check Out
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- LEFT COLUMN: Guard, Assignment, Site/Shift, Photo & Punch -->
-        <div class="lg:col-span-6 space-y-5">
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-              <div>
-                <h2 class="text-base font-bold text-slate-900">1. Guard &amp; Shift Assignment</h2>
-                <p class="text-xs text-slate-500">Auto-loads assigned post &amp; timing, or override for relief duty</p>
-              </div>
-              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Field Terminal</span>
-            </div>
-
-            <!-- Guard Selector -->
-            <div class="space-y-2">
-              <label for="guardSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600">Select Guard</label>
-              <select id="guardSelect" onchange="handleGuardSelectionChange()"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-              </select>
-
-              <!-- Assigned Shift Banner -->
-              <div id="guardAssignmentBanner" class="rounded-xl p-3 text-xs border flex items-start justify-between gap-2">
-              </div>
-            </div>
-
-            <!-- Site Selector Cards -->
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Site / Post</label>
-                <span id="selectedSiteRadiusHint" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">Radius: 150m</span>
-              </div>
-              <div id="siteSelectorCards" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              </div>
-            </div>
-
-            <!-- Site-Specific Shift Timing Selector -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <label for="shiftSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600">Site Shift Timing</label>
-                <span id="punctualityPreviewBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full">On-Time</span>
-              </div>
-              <select id="shiftSelect" onchange="handleShiftChange()"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-              </select>
-              <div id="reliefDutyNotice" class="hidden rounded-lg bg-sky-50 border border-sky-200 px-3 py-2 text-xs text-sky-900 flex items-center gap-2">
-                <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span><strong>Unscheduled / Relief Duty:</strong> This site or shift differs from the guard's assigned roster slot and will be tagged as Relief.</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 2: Photo Verification & Punch -->
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-              <div>
-                <h2 class="text-base font-bold text-slate-900">2. Photo Verification &amp; Punch</h2>
-                <p class="text-xs text-slate-500">Optional geo-tagged selfie or digital badge stamp</p>
-              </div>
-              <span id="selfieStatusPill" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Optional</span>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-center gap-4 bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
-              <div class="relative w-24 h-24 rounded-xl bg-slate-900 overflow-hidden shrink-0 flex items-center justify-center border border-slate-300">
-                <video id="cameraVideo" autoplay playsinline class="hidden w-full h-full object-cover"></video>
-                <canvas id="selfieCanvas" width="240" height="240" class="hidden"></canvas>
-                <img id="selfiePreviewImg" alt="Verification preview" class="hidden w-full h-full object-cover" />
-                <div id="selfiePlaceholder" class="text-center p-2">
-                  <svg class="w-7 h-7 text-slate-500 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                  <span class="text-[10px] text-slate-400 font-medium block mt-0.5">No Stamp</span>
-                </div>
-              </div>
-
-              <div class="flex-1 w-full space-y-2">
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" id="btnStartCamera" onclick="startCamera()"
-                    class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                    Open Camera
-                  </button>
-                  <button type="button" id="btnCapturePhoto" onclick="captureCameraPhoto()" class="hidden px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
-                    Capture Selfie
-                  </button>
-                  <button type="button" onclick="generateSimulatedStamp()"
-                    class="px-3 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold transition">
-                    Digital Badge Stamp
-                  </button>
-                  <button type="button" id="btnClearPhoto" onclick="clearSelfie()" class="hidden px-2.5 py-2 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
-                    Clear
-                  </button>
-                </div>
-                <p class="text-[11px] text-slate-500">Captures a live GPS-watermarked selfie or generates a verified digital ID badge stamp.</p>
-              </div>
-            </div>
-
-            <!-- Supervisor Override Panel -->
-            <div id="overridePanel" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-4 space-y-3">
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                  </svg>
-                  <div>
-                    <h3 class="text-xs font-bold text-amber-900 uppercase tracking-wide">Outside Geofence — Override Required</h3>
-                    <p class="text-xs text-amber-800 mt-0.5">Standard check-in is blocked. Toggle supervisor override and enter a mandatory reason.</p>
-                  </div>
-                </div>
-                <label class="inline-flex items-center cursor-pointer shrink-0">
-                  <input type="checkbox" id="overrideToggle" onchange="updateGeofenceUI()" class="sr-only peer" />
-                  <div class="w-10 h-6 bg-amber-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all relative peer-checked:bg-amber-600"></div>
-                </label>
-              </div>
-              <div id="overrideNoteContainer" class="hidden">
-                <input id="overrideNoteInput" type="text" oninput="updateGeofenceUI()"
-                  placeholder="Supervisor name &amp; reason (e.g., Sup. Ramesh — Gate B escort)"
-                  class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-              </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <button type="button" id="btnCheckIn" onclick="handleCheckIn()"
-                class="w-full py-3.5 px-5 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                <span id="btnCheckInLabel">Verify &amp; Check In</span>
-              </button>
-
-              <button type="button" id="btnCheckOut" onclick="handleCheckOut()" disabled
-                class="w-full py-3.5 px-5 rounded-xl font-bold text-sm text-white bg-navy-800 hover:bg-navy-900 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                </svg>
-                <span>Check Out Shift</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT COLUMN: GPS Geofence Verification Panel & Radar -->
-        <div class="lg:col-span-6">
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 h-full flex flex-col justify-between space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <div>
-                <h2 class="text-base font-bold text-slate-900">GPS Geofence Verification</h2>
-                <p class="text-xs text-slate-500">Live Haversine distance check &amp; interactive simulator</p>
-              </div>
-              <button type="button" onclick="useRealDeviceGPS()" id="btnRealGPS"
-                class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <circle cx="12" cy="11" r="2.5" />
-                </svg>
-                Use Real Device GPS
-              </button>
-            </div>
-
-            <!-- Live Status Banner -->
-            <div id="geofenceStatusBox" class="rounded-xl p-4 border flex items-center justify-between gap-3 transition-colors">
-              <div class="flex items-center gap-3">
-                <div id="geofenceStatusIcon" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0"></div>
-                <div>
-                  <div id="geofenceStatusTitle" class="text-sm font-extrabold">Inside Geofence — Verified</div>
-                  <div id="geofenceStatusSubtitle" class="text-xs opacity-85 mt-0.5">Signal Source: GPS Simulator</div>
-                </div>
-              </div>
-              <div class="text-right shrink-0">
-                <div id="distanceDisplay" class="text-2xl font-mono font-extrabold leading-none">25m</div>
+    .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem); }
+    .pt-safe { padding-top: env(safe-area-inset-top,
