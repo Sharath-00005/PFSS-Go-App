@@ -815,8 +815,8 @@
        ========================================================================= */
     // OPTIONAL: Paste your Firebase Realtime Database URL here before uploading index.html to GitHub Pages
     // Example: 'https://pfss-geoattend-default-rtdb.asia-southeast1.firebasedatabase.app'
-    const SUPABASE_URL = 'https://elmtvjfbmhxoaiyycaeq.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVsbXR2amZibWh4b2FpeXljYWVxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MjcyNDUsImV4cCI6MjExMzAwMzI0NX0.ONIeuuB6JtFdauF97DK47VsoDUsui-RrxQcIWgdOBp4';
+const SUPABASE_URL = 'https://elmtvjfbmhxoaiyycaeq.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_eARSA4tZJsmeG3TInkgmiA_6NaVbox8';
     const DEFAULT_CLOUD_DB_URL = SUPABASE_URL;
 
     const STORAGE_KEYS = {
@@ -1167,11 +1167,10 @@
     /* =========================================================================
        PERSISTENCE & SUPABASE CLOUD DATABASE SYNC
        ========================================================================= */
-    function supabaseHeaders() {
+function supabaseHeaders() {
       return {
         'Content-Type': 'application/json',
         'apikey': SUPABASE_ANON_KEY,
-        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
         'Prefer': 'resolution=merge-duplicates',
       };
     }
