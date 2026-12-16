@@ -48,6 +48,8 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem); }
     .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    body.demo-on { padding-top: 28px; }
+    body.demo-on header.sticky { top: 28px; }
     .skip-link {
       position: absolute; left: -9999px; top: 0; z-index: 100;
     }
@@ -69,6 +71,9 @@
 </head>
 <body class="bg-warmgray text-obsidian-900 min-h-screen antialiased">
 
+  <div id="demoBanner" role="status" class="hidden fixed top-0 left-0 right-0 z-[70] h-7 flex items-center justify-center bg-amber-400 text-obsidian-950 text-xs font-extrabold px-3">
+    DEMO MODE: nothing is saved to the server. Reload the page to reset.
+  </div>
   <a href="#main" class="skip-link">Skip to main content</a>
   <input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" aria-label="Choose company logo image" />
 
@@ -92,6 +97,7 @@
         </div>
       </header>
 
+      <p id="demoHint" class="hidden rounded-xl bg-amber-100 text-amber-950 text-xs font-bold p-3">Demo logins: employee PFSS-101, PIN 1111 • Admin PIN 1234 • Supervisor PIN 5678</p>
       <section class="bg-obsidian-900 border border-white/10 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5" aria-label="Sign in">
 
         <div role="tablist" aria-label="Sign-in type" class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-obsidian-950 border border-white/10">
@@ -218,6 +224,21 @@
           <span id="empDutyStatusPill" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-stone-800 text-stone-200 shrink-0">Off duty</span>
         </div>
 
+        <!-- Demo-only GPS simulator (shown only in demo mode) -->
+        <section id="demoPanel" class="hidden bg-amber-50 border-2 border-dashed border-amber-600 rounded-2xl p-4 space-y-3" aria-labelledby="demoTitle">
+          <h3 id="demoTitle" class="text-xs font-black uppercase text-amber-950">Demo: simulate GPS position</h3>
+          <p class="text-[11px] text-amber-950">Demo mode only. The position is simulated and nothing is saved to the server.</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-act="sim" data-id="18" class="min-h-[44px] rounded-xl bg-white border border-amber-600 text-amber-950 text-[11px] font-extrabold">Inside (18 m)</button>
+            <button type="button" data-act="sim" data-id="120" class="min-h-[44px] rounded-xl bg-white border border-amber-600 text-amber-950 text-[11px] font-extrabold">Near edge (120 m)</button>
+            <button type="button" data-act="sim" data-id="400" class="min-h-[44px] rounded-xl bg-white border border-amber-600 text-amber-950 text-[11px] font-extrabold">Outside (400 m)</button>
+          </div>
+          <div>
+            <label for="demoSlider" class="flex justify-between text-[11px] font-bold text-amber-950 mb-1"><span>Distance from site centre</span><span id="demoSimLabel">0 m</span></label>
+            <input id="demoSlider" type="range" min="0" max="500" value="0" class="w-full" />
+          </div>
+        </section>
+
         <!-- On duty card -->
         <div id="empActiveShiftCard" class="hidden bg-emerald-50 border-2 border-emerald-700 rounded-2xl p-4 sm:p-5 space-y-4" role="status">
           <div class="flex items-start justify-between gap-2">
@@ -234,7 +255,27 @@
             </div>
           </div>
           <div id="activeShiftMeta" class="grid grid-cols-2 gap-2 text-xs"></div>
-          <button type="button" id="btnCheckOut" data-act="checkout"
+          <section aria-labelledby="coTitle" class="rounded-xl bg-white border border-emerald-400 p-3 space-y-2.5">
+            <h3 id="coTitle" class="text-xs font-extrabold text-obsidian-900">Check out from the site</h3>
+            <p class="text-[11px] text-stone-800">You must be inside the site area to check out. Automatic check-out happens at shift end + 4 hours, or 12 hours after check-in, whichever is earlier.</p>
+            <button type="button" id="btnGetGpsOut" data-act="get-gps-out" class="w-full min-h-[44px] rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-gold-300 border border-gold-500/50 font-extrabold text-xs flex items-center justify-center gap-2 transition active:scale-[0.98]">
+              <i data-lucide="crosshair" class="w-4 h-4" aria-hidden="true"></i><span>Get my GPS location</span>
+            </button>
+            <p id="coGpsStatus" role="status" aria-live="polite" class="text-xs font-bold"></p>
+            <div id="coOverrideBox" class="hidden rounded-xl bg-amber-50 border border-amber-400 p-3 space-y-2.5">
+              <p class="text-[11px] text-amber-950">Checkout needs supervisor approval because you are outside the site area or the site is no longer set up.</p>
+              <div>
+                <label for="coOverrideNote" class="block text-[11px] font-bold text-amber-950 mb-1">Reason (3+ characters)</label>
+                <input id="coOverrideNote" type="text" maxlength="200" autocomplete="off" class="w-full min-h-[44px] rounded-xl border border-amber-500 bg-white px-3 text-sm text-obsidian-900" />
+              </div>
+              <div>
+                <label for="coSupervisorPin" class="block text-[11px] font-bold text-amber-950 mb-1">Supervisor PIN</label>
+                <input id="coSupervisorPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" class="w-full min-h-[44px] rounded-xl border border-amber-500 bg-white px-3 text-sm font-bold tracking-[0.4em] text-obsidian-900" />
+              </div>
+            </div>
+          </section>
+          <p id="checkoutHelp" role="status" aria-live="polite" class="text-xs text-stone-800 font-semibold px-1"></p>
+          <button type="button" id="btnCheckOut" data-act="checkout" disabled
             class="w-full min-h-[54px] rounded-2xl bg-[#B91C1C] hover:bg-red-800 text-white font-black text-base tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-red-600/20 transition active:scale-[0.98] disabled:opacity-60">
             <i data-lucide="log-out" class="w-5 h-5" aria-hidden="true"></i><span>Check out (end shift)</span>
           </button>
@@ -749,6 +790,7 @@
      SERVER CALLS  (every call goes through a server function; no table access)
      ===================================================================== */
   async function rpc(fn, body = {}) {
+    if (DEMO.active) return demoRpc(fn, body);
     let res;
     try {
       res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
@@ -768,6 +810,206 @@
       throw e;
     }
     return data;
+  }
+
+  /* =====================================================================
+     DEMO MODE  (only when the page is opened with ?demo=1)
+     Runs entirely in this browser. No request ever reaches the server.
+     ===================================================================== */
+  const DEMO = { active: new URLSearchParams(window.location.search).has('demo') };
+  const demoDb = {
+    sites: [
+      { id: 'SITE-ORION', name: 'Orion Tech Park', address: 'Outer Ring Road, Bellandur, Bengaluru', lat: 12.9279, lng: 77.6762, radius: 150,
+        shifts: [
+          { id: 'SH-M', name: 'Morning shift', start: '06:00', end: '14:00', graceMins: 15 },
+          { id: 'SH-A', name: 'Afternoon shift', start: '14:00', end: '22:00', graceMins: 15 },
+          { id: 'SH-N', name: 'Night shift', start: '22:00', end: '06:00', graceMins: 15 },
+        ] },
+      { id: 'SITE-PRESTIGE', name: 'Prestige Tech Hub', address: 'Marathahalli, Bengaluru', lat: 12.9426, lng: 77.6974, radius: 180,
+        shifts: [{ id: 'SH-G', name: 'General shift', start: '08:00', end: '17:00', graceMins: 15 }] },
+    ],
+    employees: [
+      { id: 'PFSS-101', name: 'Lakshmi Devi', role: 'Housekeeping', phone: '9845022101', pin: '1111' },
+      { id: 'PFSS-102', name: 'Ramesh Kumar', role: 'Security', phone: '9845022102', pin: '2222' },
+      { id: 'PFSS-106', name: 'Mahesh Gowda', role: 'Supervisor', phone: '9845022106', pin: '6666' },
+    ],
+    assignments: [
+      { id: 'ASN-1', employeeId: 'PFSS-101', siteId: 'SITE-ORION', shiftId: 'SH-M', scheduleType: 'Daily', specificDate: '', dutyNotes: 'Lobby and restrooms (Tower A)' },
+      { id: 'ASN-2', employeeId: 'PFSS-102', siteId: 'SITE-ORION', shiftId: 'SH-N', scheduleType: 'Daily', specificDate: '', dutyNotes: 'Main gate vehicle entry' },
+      { id: 'ASN-3', employeeId: 'PFSS-106', siteId: 'SITE-PRESTIGE', shiftId: 'SH-G', scheduleType: 'Daily', specificDate: '', dutyNotes: '' },
+    ],
+    logs: [], audit: [], sessions: {},
+    settings: { mandatorySelfie: false },
+    adminPin: '1234', supervisorPin: '5678',
+  };
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  const demoAudit = (actor, action, detail) => demoDb.audit.push({ at: new Date().toISOString(), actor, action, detail });
+
+  function demoAutoClose() {
+    const now = Date.now();
+    demoDb.logs.forEach((l) => {
+      if (l.checkOutTime) return;
+      const cap = l.checkInTime + 12 * 3600000;
+      const due = Math.min(l.shiftEndTime != null ? l.shiftEndTime + 4 * 3600000 : cap, cap);
+      if (due <= now) { l.checkOutTime = due; l.autoClosed = true; }
+    });
+  }
+  function demoSession(token, role) {
+    const s = demoDb.sessions[token];
+    if (!s || s.expiresAt < Date.now()) throw new Error('SESSION_EXPIRED');
+    if (role && s.role !== role) throw new Error('FORBIDDEN');
+    return s;
+  }
+  function demoFix(site, p) {
+    if (!site || p.gpsLat == null || p.gpsLng == null) return { dist: null, ok: false };
+    const dist = haversineMeters(site.lat, site.lng, p.gpsLat, p.gpsLng);
+    return { dist, ok: dist <= site.radius && p.gpsAccuracy != null && p.gpsAccuracy <= APP.gpsMaxAccuracyM };
+  }
+  function demoCheckSupervisor(p) {
+    if (String(p.supervisorPin || '') !== demoDb.supervisorPin) throw new Error('INVALID_SUPERVISOR_PIN');
+  }
+
+  async function demoRpc(fn, b) {
+    demoAutoClose();
+    const now = Date.now();
+    switch (fn) {
+      case 'pfss_login': {
+        let employeeId = null;
+        if (b.p_role === 'admin') {
+          if (b.p_pin !== demoDb.adminPin) return { ok: false, error: 'INVALID_CREDENTIALS' };
+          demoAudit('admin', 'ADMIN_LOGIN', {});
+        } else {
+          const ident = String(b.p_ident || '').trim().toLowerCase();
+          const digits = ident.replace(/\D/g, '');
+          const emp = demoDb.employees.find((e) => e.id.toLowerCase() === ident || (digits.length >= 10 && e.phone === digits));
+          if (!emp || emp.pin !== b.p_pin) return { ok: false, error: 'INVALID_CREDENTIALS' };
+          employeeId = emp.id;
+        }
+        const token = 'demo-' + Math.random().toString(36).slice(2) + now.toString(36);
+        const expiresAt = now + (b.p_role === 'admin' ? 8 : 12) * 3600000;
+        demoDb.sessions[token] = { role: b.p_role, employeeId, expiresAt };
+        return { ok: true, token, role: b.p_role, employeeId, expiresAt };
+      }
+      case 'pfss_logout':
+        delete demoDb.sessions[b.p_token];
+        return { ok: true };
+      case 'pfss_get_data': {
+        const s = demoSession(b.p_token);
+        const mine = (x) => s.role === 'admin' || x.employeeId === s.employeeId;
+        return clone({
+          role: s.role, employeeId: s.employeeId, serverTime: now,
+          sites: demoDb.sites,
+          settings: demoDb.settings,
+          employees: demoDb.employees.filter((e) => s.role === 'admin' || e.id === s.employeeId).map(({ pin, ...rest }) => rest),
+          assignments: demoDb.assignments.filter(mine),
+          logs: demoDb.logs.filter(mine)
+            .map(({ photoDataUrl, ...rest }) => ({ ...rest, hasPhoto: !!photoDataUrl }))
+            .sort((x, y) => y.checkInTime - x.checkInTime),
+        });
+      }
+      case 'pfss_punch_in': {
+        const s = demoSession(b.p_token, 'employee');
+        const p = b.p_payload || {};
+        if (demoDb.logs.some((l) => l.employeeId === s.employeeId && !l.checkOutTime)) throw new Error('ALREADY_ON_DUTY');
+        const emp = demoDb.employees.find((e) => e.id === s.employeeId);
+        const site = demoDb.sites.find((x) => x.id === p.siteId);
+        if (!site) throw new Error('UNKNOWN_SITE');
+        const shift = site.shifts.find((x) => x.id === p.shiftId);
+        if (!shift) throw new Error('UNKNOWN_SHIFT');
+        const fix = demoFix(site, p);
+        const win = evaluateShiftPreview(shift);
+        if (!win.inWindow && win.endMs + 4 * 3600000 < now) throw new Error('SHIFT_ENDED');
+        const needs = !(fix.ok && win.inWindow);
+        if (needs && !p.override) throw new Error(fix.ok ? 'OUTSIDE_SHIFT_WINDOW' : 'OUTSIDE_GEOFENCE');
+        if (demoDb.settings.mandatorySelfie && !p.photo) throw new Error('SELFIE_REQUIRED');
+        if (needs) {
+          if (String(p.overrideNote || '').trim().length < 3) throw new Error('OVERRIDE_REASON_REQUIRED');
+          demoCheckSupervisor(p);
+        }
+        const asg = demoDb.assignments.find((a) => a.employeeId === emp.id && a.siteId === site.id && a.shiftId === shift.id &&
+          (a.scheduleType === 'Daily' || a.specificDate === todayISO()));
+        const id = 'LOG-' + now + '-' + Math.random().toString(16).slice(2, 8);
+        demoDb.logs.unshift({
+          id, employeeId: emp.id, employeeName: emp.name, role: emp.role,
+          siteId: site.id, siteName: site.name, shiftId: shift.id,
+          shiftLabel: `${shift.name} (${shift.start} - ${shift.end})`, dateStr: todayISO(),
+          checkInTime: now, shiftEndTime: win.endMs, checkOutTime: null,
+          distanceMeters: fix.dist, allowedRadius: site.radius,
+          gpsLat: p.gpsLat, gpsLng: p.gpsLng, gpsAccuracy: p.gpsAccuracy, gpsSource: 'Demo GPS',
+          verified: fix.ok, punctuality: win.status, lateMins: win.late,
+          dutyType: asg ? 'Scheduled' : 'Relief / Unscheduled', dutyNotes: asg ? asg.dutyNotes : '',
+          override: needs, overrideNote: needs ? String(p.overrideNote).trim() : '',
+          overrideApprovedBy: needs ? 'Supervisor PIN' : null,
+          photoStamp: p.photoStamp || 'No photo', photoDataUrl: p.photo || null, recordedBy: 'demo',
+        });
+        demoAudit(emp.id, 'CHECK_IN', { log: id, override: needs });
+        return { ok: true, logId: id, punctuality: win.status, lateMins: win.late, override: needs };
+      }
+      case 'pfss_punch_out': {
+        const s = demoSession(b.p_token, 'employee');
+        const p = b.p_payload || {};
+        const log = demoDb.logs.find((l) => l.employeeId === s.employeeId && !l.checkOutTime);
+        if (!log) throw new Error('NOT_ON_DUTY');
+        const fix = demoFix(demoDb.sites.find((x) => x.id === log.siteId), p);
+        if (!fix.ok) {
+          if (!p.override) throw new Error('OUTSIDE_GEOFENCE');
+          if (String(p.overrideNote || '').trim().length < 3) throw new Error('OVERRIDE_REASON_REQUIRED');
+          demoCheckSupervisor(p);
+          log.checkOutOverride = true;
+          log.checkOutOverrideNote = String(p.overrideNote).trim();
+        }
+        log.checkOutTime = now;
+        log.checkOutVerified = fix.ok;
+        demoAudit(s.employeeId, 'CHECK_OUT', { log: log.id });
+        return { ok: true, checkOutTime: now, hours: Number(((now - log.checkInTime) / 3600000).toFixed(2)) };
+      }
+      case 'pfss_save_config': {
+        demoSession(b.p_token, 'admin');
+        const c = b.p_config;
+        const oldPins = Object.fromEntries(demoDb.employees.map((e) => [e.id, e.pin]));
+        demoDb.sites = c.sites;
+        demoDb.assignments = c.assignments || [];
+        demoDb.employees = c.employees.map((e) => ({ ...e, pin: e.pin || oldPins[e.id] || '0000' }));
+        demoDb.settings = { mandatorySelfie: !!(c.settings && c.settings.mandatorySelfie) };
+        demoAudit('admin', 'SAVE_CONFIG', { sites: c.sites.length, employees: c.employees.length });
+        return { ok: true };
+      }
+      case 'pfss_admin_force_out': {
+        demoSession(b.p_token, 'admin');
+        const reason = String(b.p_reason || '').trim();
+        if (reason.length < 3) throw new Error('REASON_REQUIRED');
+        const log = demoDb.logs.find((l) => l.id === b.p_log_id && !l.checkOutTime);
+        if (!log) throw new Error('NOT_ON_DUTY');
+        Object.assign(log, { checkOutTime: now, forcedOut: true, forceReason: reason });
+        demoAudit('admin', 'FORCE_CHECK_OUT', { log: log.id, reason });
+        return { ok: true };
+      }
+      case 'pfss_get_photo': {
+        const s = demoSession(b.p_token);
+        const log = demoDb.logs.find((l) => l.id === b.p_log_id);
+        if (!log) throw new Error('NOT_FOUND');
+        if (s.role === 'employee' && s.employeeId !== log.employeeId) throw new Error('FORBIDDEN');
+        return log.photoDataUrl || null;
+      }
+      case 'pfss_get_audit':
+        demoSession(b.p_token, 'admin');
+        return clone(demoDb.audit.slice(-100).reverse());
+      case 'pfss_set_pin': {
+        demoSession(b.p_token, 'admin');
+        const pin = String(b.p_new || '');
+        if (!/^\d{4}$/.test(pin)) throw new Error('BAD_PIN');
+        if (b.p_which === 'admin') {
+          if (pin === '1234') throw new Error('PIN_TOO_WEAK');
+          demoDb.adminPin = pin;
+        } else {
+          demoDb.supervisorPin = pin;
+        }
+        demoAudit('admin', 'PIN_CHANGED', { which: b.p_which });
+        return { ok: true };
+      }
+      default:
+        throw new Error('UNKNOWN_FUNCTION');
+    }
   }
 
   const ERROR_TEXT = {
@@ -1188,14 +1430,14 @@
       const mins = Math.floor((t - ref) / 60000);
       if (mins > grace) { late = mins; status = 'Late'; }
     }
-    return { inWindow: inWin !== undefined, late, status };
+    const endMs = ref !== undefined ? ref + durMin * 60000 : null;
+    return { inWindow: inWin !== undefined, late, status, endMs };
   }
 
   /* =====================================================================
      GPS & GEOFENCE PREVIEW
      ===================================================================== */
-  function currentFix() {
-    const site = selectedSite();
+  function fixFor(site) {
     const g = state.gps;
     if (!site || !g) return null;
     const dist = haversineMeters(site.lat, site.lng, g.lat, g.lng);
@@ -1207,9 +1449,11 @@
     };
   }
 
-  function requestGps() {
+  function currentFix() { return fixFor(selectedSite()); }
+
+  function requestGps(btnId = 'btnGetGps') {
     if (!navigator.geolocation) return showToast('This phone or browser cannot read GPS.', 'error');
-    const btn = el('btnGetGps');
+    const btn = el(btnId);
     setBusy(btn, true, 'Getting your location…');
     navigator.geolocation.getCurrentPosition(
       (pos) => {
@@ -1217,6 +1461,7 @@
         setBusy(btn, false, 'Refresh my GPS location');
         renderGpsStatusUI();
         updateCheckInButtonState();
+        updateCheckoutButtonState();
       },
       (err) => {
         setBusy(btn, false, 'Get my GPS location');
@@ -1450,12 +1695,87 @@
     }
   }
 
+  /* ---------- Check-out rules: inside the site area, or supervisor-approved ---------- */
+  function checkoutSite(active) { return state.sites.find((s) => s.id === active.siteId) || null; }
+
+  function checkoutRequirements(active) {
+    const site = checkoutSite(active);
+    const fix = site ? fixFor(site) : null;
+    const reasons = [];
+    let needsOverride = false;
+    if (!site) { needsOverride = true; reasons.push('This site is no longer set up.'); }
+    else if (!fix) reasons.push('Get your GPS location to check out.');
+    else if (!fix.fresh) reasons.push('Refresh your GPS location.');
+    else if (!fix.inside) needsOverride = true;
+    return { site, fix, needsOverride, reasons };
+  }
+
+  function updateCheckoutButtonState() {
+    const btn = el('btnCheckOut');
+    const active = state.logs.find((l) => !l.checkOutTime);
+    if (!btn) return;
+    if (!active) {
+      el('coOverrideNote').value = '';
+      el('coSupervisorPin').value = '';
+      return;
+    }
+    const r = checkoutRequirements(active);
+    const status = el('coGpsStatus');
+    if (r.fix && r.fix.fresh) {
+      status.textContent = r.fix.inside
+        ? `On site: ${r.fix.dist} m from the centre (accuracy ±${Math.round(r.fix.accuracy)} m)`
+        : `Outside the site area: ${r.fix.dist} m away, or the GPS signal is weak`;
+      status.className = `text-xs font-bold ${r.fix.inside ? 'text-emerald-900' : 'text-red-900'}`;
+    } else {
+      status.textContent = '';
+    }
+    el('coOverrideBox').classList.toggle('hidden', !r.needsOverride);
+    const missing = [...r.reasons];
+    if (r.needsOverride) {
+      if (el('coOverrideNote').value.trim().length < 3) missing.push('Enter the approval reason.');
+      if (!/^\d{4}$/.test(el('coSupervisorPin').value.trim())) missing.push("Enter the supervisor's PIN.");
+    }
+    el('checkoutHelp').textContent = missing.length ? `To check out: ${missing.join(' ')}` : 'Ready to check out.';
+    btn.disabled = missing.length > 0 || state.checkoutBusy;
+  }
+
+  function buildCheckoutPayload() {
+    const active = state.logs.find((l) => !l.checkOutTime);
+    const r = active ? checkoutRequirements(active) : { needsOverride: false };
+    const p = {
+      gpsLat: state.gps ? state.gps.lat : null,
+      gpsLng: state.gps ? state.gps.lng : null,
+      gpsAccuracy: state.gps ? state.gps.accuracy : null,
+    };
+    if (r.needsOverride) {
+      p.override = true;
+      p.overrideNote = el('coOverrideNote').value.trim();
+      p.supervisorPin = el('coSupervisorPin').value.trim();
+    }
+    return p;
+  }
+
+  /* Demo only: place the simulated position at a distance from the site centre */
+  function simulateDistance(meters) {
+    const active = state.logs.find((l) => !l.checkOutTime);
+    const site = active ? checkoutSite(active) : selectedSite();
+    if (!site) return showToast('Choose a site first.', 'warning');
+    const b = (45 * Math.PI) / 180;
+    const dLat = (meters * Math.cos(b)) / 111320;
+    const dLng = (meters * Math.sin(b)) / (111320 * Math.cos((site.lat * Math.PI) / 180));
+    state.gps = { lat: site.lat + dLat, lng: site.lng + dLng, accuracy: 8, takenAt: Date.now() };
+    el('demoSimLabel').textContent = `${meters} m`;
+    el('demoSlider').value = String(meters);
+    renderGpsStatusUI();
+    updateCheckoutButtonState();
+  }
+
   async function handleCheckOut() {
     if (state.checkoutBusy) return;
     state.checkoutBusy = true;
     setBusy(el('btnCheckOut'), true, 'Checking out…');
     try {
-      const res = await rpc('pfss_punch_out', { p_token: state.session.token });
+      const res = await rpc('pfss_punch_out', { p_token: state.session.token, p_payload: buildCheckoutPayload() });
       showToast(`Checked out. Total ${Number(res.hours).toFixed(2)} hours.`, 'success');
       await syncData(true);
     } catch (err) {
@@ -1478,6 +1798,7 @@
     el('empHeaderRole').textContent = emp.role;
     el('empHeaderId').textContent = emp.id;
     el('selfieReqLabel').textContent = state.settings.mandatorySelfie ? 'Required' : 'Optional';
+    el('demoPanel').classList.toggle('hidden', !DEMO.active);
 
     const assigned = state.assignments.filter((a) => a.employeeId === emp.id);
     if (!state.sites.some((s) => s.id === state.selectedSiteId)) {
@@ -1524,6 +1845,7 @@
       el('activeShiftSite').textContent = active.siteName;
       el('activeShiftDetails').textContent = `${active.shiftLabel} • Checked in at ${fmtTime(active.checkInTime)}`;
       el('activeShiftTimer').textContent = fmtElapsed(nowMs() - active.checkInTime);
+      updateCheckoutButtonState();
       el('activeShiftMeta').innerHTML = `
         <div class="rounded-xl bg-white border border-emerald-300 p-2.5">
           <div class="text-[10px] font-bold uppercase text-stone-700">Location</div>
@@ -1614,6 +1936,7 @@
       const active = state.logs.find((l) => !l.checkOutTime);
       const timer = el('activeShiftTimer');
       if (active && timer) timer.textContent = fmtElapsed(nowMs() - active.checkInTime);
+      if (active) updateCheckoutButtonState();
       if (state.activeTab === 'emp-checkin' && !state.checkinBusy && !el('empCheckInFlow').classList.contains('hidden')) {
         updateShiftMetaAndGpsUI();
       }
@@ -1744,7 +2067,7 @@
         </dl>
         ${l.overrideNote ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950"><strong>Override reason:</strong> ${esc(l.overrideNote)} <span class="block mt-1">Approved with supervisor PIN.</span></div>` : ''}
         ${l.forceReason ? `<div class="p-3 rounded-xl bg-stone-100 border border-stone-300 text-obsidian-900"><strong>Forced out:</strong> ${esc(l.forceReason)}</div>` : ''}
-        ${l.autoClosed ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950">This punch was open for more than 14 hours and was closed automatically. Please review the hours.</div>` : ''}
+        ${l.autoClosed ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950">This punch was closed automatically at shift end + 4 hours (12 hours at most). Please review the hours.</div>` : ''}
         ${l.hasPhoto
           ? `<div><div class="font-bold text-stone-800 mb-1.5">Photo (${esc(l.photoStamp || '')})</div>
                <img id="auditPhoto" alt="Photo attached to this check-in" class="w-full rounded-2xl border border-stone-300 max-h-60 object-contain bg-obsidian-950" />
@@ -2332,7 +2655,9 @@
       case 'sync': return syncData(false);
       case 'close-modal': return closeModal();
       case 'checkout': return handleCheckOut();
-      case 'get-gps': return requestGps();
+      case 'get-gps': return requestGps('btnGetGps');
+      case 'get-gps-out': return requestGps('btnGetGpsOut');
+      case 'sim': return simulateDistance(Number(id));
       case 'take-selfie': return openCameraSelfie();
       case 'upload-selfie': return el('selfieFileInput').click();
       case 'capture-selfie': return captureSelfieFrame();
@@ -2416,6 +2741,9 @@
     el('empShiftSelect').addEventListener('change', onSiteOrShiftChange);
     el('overrideNoteInput').addEventListener('input', updateCheckInButtonState);
     el('supervisorPinInput').addEventListener('input', updateCheckInButtonState);
+    el('coOverrideNote').addEventListener('input', updateCheckoutButtonState);
+    el('coSupervisorPin').addEventListener('input', updateCheckoutButtonState);
+    el('demoSlider').addEventListener('input', (e) => simulateDistance(Number(e.target.value)));
     el('selfieFileInput').addEventListener('change', (e) => handleSelfieFile(e.target));
     el('logoFileInput').addEventListener('change', (e) => { uploadLogo(e.target.files[0]); e.target.value = ''; });
     el('settingMandatorySelfie').addEventListener('change', toggleSelfieSetting);
@@ -2430,6 +2758,11 @@
 
   window.addEventListener('DOMContentLoaded', async () => {
     cleanupLegacyStorage();
+    if (DEMO.active) {
+      el('demoBanner').classList.remove('hidden');
+      el('demoHint').classList.remove('hidden');
+      document.body.classList.add('demo-on');
+    }
     loadSession();
     initWebAppManifest();
     bindEvents();
