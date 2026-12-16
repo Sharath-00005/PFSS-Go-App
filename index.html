@@ -9,10 +9,10 @@
   <meta name="apple-mobile-web-app-title" content="PFSS GeoAttend" />
   <title>Public Force Security Services — GeoAttend</title>
 
-  <!-- App Icons (Place icon-192.png and icon-512.png in the same GitHub folder) -->
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
+  <!-- App Icons -->
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -87,7 +87,7 @@
       <div class="text-center space-y-3">
         <div class="relative inline-flex items-center justify-center">
           <div class="w-28 h-28 rounded-full bg-obsidian-900 border-2 border-gold-500/70 shadow-2xl shadow-gold-500/10 flex items-center justify-center overflow-hidden p-1.5">
-            <img id="loginLogoImg" src="./icon-512.png" alt="Public Force Security Services"
+            <img id="loginLogoImg" src="icon-512.png" alt="Public Force Security Services"
               class="w-full h-full object-contain rounded-full"
               onerror="handleBrandImgError(this, 'loginLogoFallback')" />
             <div id="loginLogoFallback" class="hidden w-full h-full rounded-full bg-obsidian-800 border border-gold-500/50 flex flex-col items-center justify-center text-center p-2">
@@ -150,11 +150,11 @@
           </button>
 
           <!-- Quick Demo Login Drawer -->
-          <div id="quickDemoDrawerWrap" class="pt-1">
+          <div class="pt-1">
             <button type="button" onclick="toggleQuickDemoDrawer()"
               class="w-full py-2.5 rounded-xl bg-obsidian-800/70 hover:bg-obsidian-800 border border-white/10 text-xs font-bold text-gold-400 flex items-center justify-center gap-1.5 transition">
               <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-              <span>Quick Demo Login (1-Tap Test)</span>
+              <span>Quick Demo Login (1-Tap Multi-Dept Test)</span>
               <i id="quickDemoChevron" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>
             </button>
             <div id="quickDemoList" class="hidden mt-2.5 space-y-2 max-h-56 overflow-y-auto pr-0.5"></div>
@@ -212,7 +212,7 @@
         <!-- Brand & Live Clock -->
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-full bg-obsidian-800 border border-gold-500/60 flex items-center justify-center overflow-hidden shrink-0">
-            <img id="headerLogoImg" src="./icon-192.png" alt="PFSS"
+            <img id="headerLogoImg" src="icon-192.png" alt="PFSS"
               class="w-full h-full object-contain"
               onerror="handleBrandImgError(this, 'headerLogoFallback')" />
             <span id="headerLogoFallback" class="hidden text-[10px] font-black text-gold-500">PFSS</span>
@@ -565,7 +565,7 @@
           </button>
         </div>
 
-        <!-- Logs List -->
+        <!-- Logs List (Mobile Cards + Desktop Table) -->
         <div id="adminLogsContainer" class="space-y-3"></div>
       </section>
 
@@ -576,7 +576,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-black text-obsidian-900">Shift Roster &amp; Assignments</h2>
-            <p class="text-xs text-stone-500">Assign security guards, housekeeping, technicians &amp; staff to specific sites and shifts.</p>
+            <p class="text-xs text-stone-500">Assign housekeeping, security, technicians &amp; staff to specific sites and shifts.</p>
           </div>
           <button type="button" onclick="openAssignShiftModal()"
             class="min-h-[44px] px-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-obsidian-950 text-xs font-black flex items-center gap-1.5 shadow-sm transition active:scale-95">
@@ -700,7 +700,7 @@
             <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 sm:p-5 space-y-4">
               <div class="flex items-center gap-3">
                 <div class="w-14 h-14 rounded-full bg-obsidian-900 border-2 border-gold-500/60 flex items-center justify-center overflow-hidden p-1 shrink-0">
-                  <img id="settingsLogoImg" src="./icon-512.png" alt="PFSS Crest"
+                  <img id="settingsLogoImg" src="icon-512.png" alt="PFSS Crest"
                     class="w-full h-full object-contain rounded-full"
                     onerror="handleBrandImgError(this, 'settingsLogoFallback')" />
                   <span id="settingsLogoFallback" class="hidden text-xs font-black text-gold-500">PFSS</span>
@@ -728,18 +728,12 @@
           <div class="space-y-4">
             <!-- Production Field Controls -->
             <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 sm:p-5 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-base font-extrabold text-obsidian-900">Field App Controls</h3>
-                <button type="button" onclick="enableLiveProductionMode()"
-                  class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold transition">
-                  Go Live Mode
-                </button>
-              </div>
+              <h3 class="text-base font-extrabold text-obsidian-900">Field App Controls</h3>
 
               <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-warmgray border border-stone-200 cursor-pointer">
                 <div>
-                  <div class="text-xs font-extrabold text-obsidian-900">Hide Demo GPS Simulator &amp; Quick Login</div>
-                  <div class="text-[11px] text-stone-500">Turn ON for live deployment so guards must use real GPS &amp; PIN.</div>
+                  <div class="text-xs font-extrabold text-obsidian-900">Hide Demo GPS Simulator for Employees</div>
+                  <div class="text-[11px] text-stone-500">Turn ON for live deployment so staff must use real phone GPS.</div>
                 </div>
                 <input id="settingHideSimulator" type="checkbox" onchange="saveProductionSettings()" class="w-5 h-5 accent-obsidian-900 shrink-0" />
               </label>
@@ -794,9 +788,2160 @@
   <!-- =======================================================================
        3. UNIVERSAL BOTTOM-SHEET / CENTER MODAL
        ======================================================================= -->
-  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
     onclick="if(event.target===this) closeModal()">
     <div id="modalCard" class="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col animate-slide-up overflow-hidden">
       <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between gap-2 shrink-0">
         <h3 id="modalTitle" class="text-base font-black text-obsidian-900">Modal</h3>
         <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-5 overflow-y-auto space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       4. TOAST NOTIFICATION CONTAINER
+       ======================================================================= -->
+  <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-80 z-[60] space-y-2 pointer-events-none"></div>
+
+  <!-- =======================================================================
+       5. APPLICATION SCRIPT
+       ======================================================================= -->
+  <script>
+    /* =========================================================================
+       STORAGE KEYS, CLOUD CONFIG & SEED DATA
+       ========================================================================= */
+    // OPTIONAL: Paste your Firebase Realtime Database URL here before uploading index.html to GitHub Pages
+    // Example: 'https://pfss-geoattend-default-rtdb.asia-southeast1.firebasedatabase.app'
+    const SUPABASE_URL = 'https://elmtvjfbmhxoaiyycaeq.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVsbXR2amZibWh4b2FpeXljYWVxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MjcyNDUsImV4cCI6MjExMzAwMzI0NX0.ONIeuuB6JtFdauF97DK47VsoDUsui-RrxQcIWgdOBp4';
+    const DEFAULT_CLOUD_DB_URL = SUPABASE_URL;
+
+    const STORAGE_KEYS = {
+      SITES: 'pfss_geoattend_v6_sites',
+      EMPLOYEES: 'pfss_geoattend_v6_employees',
+      ASSIGNMENTS: 'pfss_geoattend_v6_assignments',
+      LOGS: 'pfss_geoattend_v6_logs',
+      SETTINGS: 'pfss_geoattend_v6_settings',
+      SESSION: 'pfss_geoattend_v6_session',
+      CUSTOM_LOGO: 'pfss_custom_logo',
+      CLOUD_URL: 'pfss_geoattend_v6_cloud_url',
+    };
+
+    const DEPARTMENTS = [
+      'Housekeeping',
+      'Security',
+      'Facility Technician',
+      'Supervisor',
+      'Pantry Staff',
+      'Front Desk',
+    ];
+
+    const DEFAULT_SETTINGS = {
+      adminPin: '1234',
+      hideDemoSimulator: false,
+      mandatorySelfie: false,
+    };
+
+    const SEED_SITES = [
+      {
+        id: 'SITE-ORION',
+        name: 'Orion Tech Park',
+        address: 'Outer Ring Road, Bellandur, Bengaluru',
+        lat: 12.9279,
+        lng: 77.6762,
+        radius: 150,
+        shifts: [
+          { id: 'SH-M', name: 'Morning Shift', start: '06:00', end: '14:00', graceMins: 15 },
+          { id: 'SH-A', name: 'Afternoon Shift', start: '14:00', end: '22:00', graceMins: 15 },
+          { id: 'SH-N', name: 'Night Shift', start: '22:00', end: '06:00', graceMins: 15 },
+        ],
+      },
+      {
+        id: 'SITE-PRESTIGE',
+        name: 'Prestige Tech Hub',
+        address: 'Marathahalli, Bengaluru',
+        lat: 12.9426,
+        lng: 77.6974,
+        radius: 180,
+        shifts: [
+          { id: 'SH-G', name: 'General Shift', start: '08:00', end: '17:00', graceMins: 15 },
+          { id: 'SH-D', name: 'Day 12h Shift', start: '07:00', end: '19:00', graceMins: 15 },
+          { id: 'SH-N', name: 'Night 12h Shift', start: '19:00', end: '07:00', graceMins: 15 },
+        ],
+      },
+      {
+        id: 'SITE-EMBASSY',
+        name: 'Embassy GolfLinks',
+        address: 'Domlur, Indiranagar, Bengaluru',
+        lat: 12.9516,
+        lng: 77.6430,
+        radius: 200,
+        shifts: [
+          { id: 'SH-M', name: 'Morning Shift', start: '06:00', end: '14:00', graceMins: 10 },
+          { id: 'SH-A', name: 'Afternoon Shift', start: '14:00', end: '22:00', graceMins: 10 },
+          { id: 'SH-N', name: 'Night Shift', start: '22:00', end: '06:00', graceMins: 10 },
+        ],
+      },
+      {
+        id: 'SITE-MANTRI',
+        name: 'Mantri Square',
+        address: 'Malleshwaram, Bengaluru',
+        lat: 12.9915,
+        lng: 77.5704,
+        radius: 150,
+        shifts: [
+          { id: 'SH-D', name: 'Day Shift', start: '08:00', end: '20:00', graceMins: 15 },
+          { id: 'SH-N', name: 'Night Shift', start: '20:00', end: '08:00', graceMins: 15 },
+        ],
+      },
+    ];
+
+    const SEED_EMPLOYEES = [
+      { id: 'PFSS-101', name: 'Lakshmi Devi', role: 'Housekeeping', phone: '9845022101', pin: '1111' },
+      { id: 'PFSS-102', name: 'Ramesh Kumar', role: 'Security', phone: '9845022102', pin: '2222' },
+      { id: 'PFSS-103', name: 'Suresh Nair', role: 'Facility Technician', phone: '9845022103', pin: '3333' },
+      { id: 'PFSS-104', name: 'Kavitha R', role: 'Pantry Staff', phone: '9845022104', pin: '4444' },
+      { id: 'PFSS-105', name: 'Priya Menon', role: 'Front Desk', phone: '9845022105', pin: '5555' },
+      { id: 'PFSS-106', name: 'Mahesh Gowda', role: 'Supervisor', phone: '9845022106', pin: '6666' },
+    ];
+
+    const SEED_ASSIGNMENTS = [
+      {
+        id: 'ASN-1',
+        employeeId: 'PFSS-101',
+        siteId: 'SITE-ORION',
+        shiftId: 'SH-M',
+        scheduleType: 'Daily',
+        specificDate: '',
+        dutyNotes: 'Lobby & Restrooms (Tower A)',
+      },
+      {
+        id: 'ASN-2',
+        employeeId: 'PFSS-102',
+        siteId: 'SITE-ORION',
+        shiftId: 'SH-M',
+        scheduleType: 'Daily',
+        specificDate: '',
+        dutyNotes: 'Main Gate Vehicle Entry & Visitor Log',
+      },
+      {
+        id: 'ASN-3',
+        employeeId: 'PFSS-103',
+        siteId: 'SITE-PRESTIGE',
+        shiftId: 'SH-G',
+        scheduleType: 'Daily',
+        specificDate: '',
+        dutyNotes: 'DG Room & HVAC Preventive Rounds',
+      },
+      {
+        id: 'ASN-4',
+        employeeId: 'PFSS-104',
+        siteId: 'SITE-EMBASSY',
+        shiftId: 'SH-M',
+        scheduleType: 'Daily',
+        specificDate: '',
+        dutyNotes: 'Executive Floor Pantry & Tea Service',
+      },
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+    const state = {
+      sites: [],
+      employees: [],
+      assignments: [],
+      logs: [],
+      settings: { ...DEFAULT_SETTINGS },
+      session: null,
+      customLogoDataUrl: null,
+      cloudDbUrl: SUPABASE_URL,
+      cloudStatus: 'local',
+      lastSyncTime: null,
+      activeTab: '',
+      adminDeptFilter: 'All',
+      selectedSiteId: '',
+      selectedShiftId: '',
+      employeeLat: null,
+      employeeLng: null,
+      computedDistance: null,
+      gpsSource: '',
+      radarAngle: Math.PI / 4,
+      capturedPhotoDataUrl: null,
+      capturedPhotoLabel: '',
+      cameraStream: null,
+    };
+
+    /* =========================================================================
+       UTILITIES & DATE/TIME HELPERS
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatTime(ts) {
+      if (!ts) return '—';
+      return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatDateShort(ts) {
+      if (!ts) return '—';
+      return new Date(ts).toLocaleDateString([], { day: '2-digit', month: 'short' });
+    }
+
+    function formatElapsed(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function getHoursWorked(log) {
+      if (!log || !log.checkInTime) return 0;
+      const end = log.checkOutTime || Date.now();
+      return Math.max(0, (end - log.checkInTime) / 3600000);
+    }
+
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function offsetLatLng(lat, lng, distanceMeters, bearingRad) {
+      const dLat = (distanceMeters * Math.cos(bearingRad)) / 111320;
+      const dLng = (distanceMeters * Math.sin(bearingRad)) / (111320 * Math.cos((lat * Math.PI) / 180));
+      return { lat: lat + dLat, lng: lng + dLng };
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copied to clipboard!', 'success');
+      } catch (err) {
+        showToast('Could not copy automatically.', 'warning');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const colors = {
+        success: 'bg-emerald-700 text-white border-emerald-500',
+        error: 'bg-[#DC2626] text-white border-red-400',
+        warning: 'bg-amber-600 text-white border-amber-400',
+        info: 'bg-obsidian-900 text-gold-400 border-gold-500/50',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-2xl border px-4 py-3 text-xs font-bold shadow-xl flex items-center justify-between gap-2 transition-all ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    }
+
+    /* =========================================================================
+       PWA MANIFEST & BRAND LOGO HANDLING
+       ========================================================================= */
+    function initWebAppManifest() {
+      try {
+        const base = window.location.href.replace(/[^/]*$/, '');
+        const manifest = {
+          name: 'Public Force Security Services - GeoAttend',
+          short_name: 'PFSS GeoAttend',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#141518',
+          theme_color: '#141518',
+          icons: [
+            { src: base + 'icon-192.png', sizes: '192x192', type: 'image/png' },
+            { src: base + 'icon-512.png', sizes: '512x512', type: 'image/png' },
+          ],
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (err) {
+        console.warn('Manifest blob skipped:', err);
+      }
+    }
+
+    function handleBrandImgError(imgEl, fallbackId) {
+      imgEl.classList.add('hidden');
+      const fb = document.getElementById(fallbackId);
+      if (fb) fb.classList.remove('hidden');
+      if (fallbackId === 'loginLogoFallback') {
+        const quickBtn = document.getElementById('btnLoadLogoQuick');
+        if (quickBtn) quickBtn.classList.remove('hidden');
+      }
+    }
+
+    function renderBrandEmblems() {
+      const custom = state.customLogoDataUrl;
+      const targets = [
+        { img: 'loginLogoImg', fb: 'loginLogoFallback', def: 'icon-512.png' },
+        { img: 'headerLogoImg', fb: 'headerLogoFallback', def: 'icon-192.png' },
+        { img: 'settingsLogoImg', fb: 'settingsLogoFallback', def: 'icon-512.png' },
+      ];
+      targets.forEach((t) => {
+        const img = document.getElementById(t.img);
+        const fb = document.getElementById(t.fb);
+        if (!img) return;
+        img.classList.remove('hidden');
+        if (fb) fb.classList.add('hidden');
+        img.src = custom || t.def;
+      });
+      const quickBtn = document.getElementById('btnLoadLogoQuick');
+      if (quickBtn && custom) quickBtn.classList.add('hidden');
+    }
+
+    function triggerLogoPicker() {
+      document.getElementById('logoFileInput').click();
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state.customLogoDataUrl = reader.result;
+          localStorage.setItem(STORAGE_KEYS.CUSTOM_LOGO, reader.result);
+          renderBrandEmblems();
+          showToast('Company crest loaded successfully!', 'success');
+        } catch (err) {
+          showToast('Image too large to save locally.', 'error');
+        }
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function resetCompanyLogo() {
+      state.customLogoDataUrl = null;
+      localStorage.removeItem(STORAGE_KEYS.CUSTOM_LOGO);
+      renderBrandEmblems();
+      showToast('Reset to icon-512.png / icon-192.png files.', 'info');
+    }
+
+    /* =========================================================================
+       PERSISTENCE & SUPABASE CLOUD DATABASE SYNC
+       ========================================================================= */
+    function supabaseHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'Prefer': 'resolution=merge-duplicates',
+      };
+    }
+
+    function loadPersistedData() {
+      try {
+        state.sites = JSON.parse(localStorage.getItem(STORAGE_KEYS.SITES)) || JSON.parse(JSON.stringify(SEED_SITES));
+        state.employees = JSON.parse(localStorage.getItem(STORAGE_KEYS.EMPLOYEES)) || JSON.parse(JSON.stringify(SEED_EMPLOYEES));
+        state.assignments = JSON.parse(localStorage.getItem(STORAGE_KEYS.ASSIGNMENTS)) || JSON.parse(JSON.stringify(SEED_ASSIGNMENTS));
+        state.logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS)) || [];
+        state.settings = { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS)) || {}) };
+        state.session = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION)) || null;
+        state.customLogoDataUrl = localStorage.getItem(STORAGE_KEYS.CUSTOM_LOGO) || null;
+        state.cloudDbUrl = SUPABASE_URL;
+      } catch (err) {
+        state.sites = JSON.parse(JSON.stringify(SEED_SITES));
+        state.employees = JSON.parse(JSON.stringify(SEED_EMPLOYEES));
+        state.assignments = JSON.parse(JSON.stringify(SEED_ASSIGNMENTS));
+        state.logs = [];
+        state.settings = { ...DEFAULT_SETTINGS };
+        state.session = null;
+        state.customLogoDataUrl = null;
+        state.cloudDbUrl = SUPABASE_URL;
+      }
+    }
+
+    function saveData(options = {}) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SITES, JSON.stringify(state.sites));
+        localStorage.setItem(STORAGE_KEYS.EMPLOYEES, JSON.stringify(state.employees));
+        localStorage.setItem(STORAGE_KEYS.ASSIGNMENTS, JSON.stringify(state.assignments));
+        localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(state.logs));
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
+        if (state.session) localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.session));
+        else localStorage.removeItem(STORAGE_KEYS.SESSION);
+      } catch (err) {
+        console.error('Local persistence error:', err);
+      }
+
+      if (state.cloudDbUrl && !options.skipCloud) {
+        if (options.logOnly) pushSingleLogToCloud(options.logOnly);
+        else pushAllToCloud();
+      }
+    }
+
+    function initCloudFromUrlParams() {
+      state.cloudDbUrl = SUPABASE_URL;
+    }
+
+    function logsArrayToMap(logsArr) {
+      const map = {};
+      (logsArr || []).forEach((l) => { if (l && l.id) map[l.id] = l; });
+      return map;
+    }
+
+    function logsMapToArray(logsData) {
+      if (!logsData) return [];
+      const arr = Array.isArray(logsData) ? logsData.filter(Boolean) : Object.values(logsData).filter(Boolean);
+      return arr.sort((a, b) => (b.checkInTime || 0) - (a.checkInTime || 0));
+    }
+
+    function updateCloudSyncIndicators() {
+      const dot = document.getElementById('headerCloudDot');
+      const txt = document.getElementById('headerCloudText');
+      const pill = document.getElementById('settingsCloudPill');
+      const lastTxt = document.getElementById('cloudLastSyncText');
+      const copyBtn = document.getElementById('btnCopyEmployeeLink');
+      const discBtn = document.getElementById('btnDisconnectCloud');
+
+      const map = {
+        local:     { dot: 'bg-stone-400', text: 'Local',   pill: 'Local Only',  pillCls: 'bg-stone-100 text-stone-600' },
+        syncing:   { dot: 'bg-gold-500 animate-pulse', text: 'Syncing', pill: 'Syncing...', pillCls: 'bg-gold-100 text-obsidian-900' },
+        connected: { dot: 'bg-[#16A34A] animate-pulse', text: 'Supabase', pill: 'Supabase Live', pillCls: 'bg-green-100 text-green-800' },
+        error:     { dot: 'bg-[#DC2626]', text: 'Offline', pill: 'Sync Error',  pillCls: 'bg-red-100 text-[#DC2626]' },
+      };
+      const cfg = map[state.cloudStatus] || map.local;
+
+      if (dot) dot.className = `w-2 h-2 rounded-full ${cfg.dot}`;
+      if (txt) txt.textContent = cfg.text;
+      if (pill) {
+        pill.textContent = cfg.pill;
+        pill.className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold shrink-0 ${cfg.pillCls}`;
+      }
+      if (copyBtn) copyBtn.classList.remove('hidden');
+      if (discBtn) discBtn.classList.add('hidden');
+      if (lastTxt) {
+        lastTxt.textContent = state.lastSyncTime
+          ? `Connected to Supabase • Last synced at ${formatTime(state.lastSyncTime)}`
+          : 'Connected to Supabase — syncing automatically.';
+      }
+    }
+
+    async function pushAllToCloud() {
+      if (!state.cloudDbUrl) return;
+      state.cloudStatus = 'syncing';
+      updateCloudSyncIndicators();
+      try {
+        const rows = [
+          { id: 'config', data: { sites: state.sites, employees: state.employees, assignments: state.assignments, settings: state.settings }, updated_at: Date.now() },
+          ...state.logs.map((l) => ({ id: `log_${l.id}`, data: l, updated_at: Date.now() })),
+        ];
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/pfss_store`, {
+          method: 'POST',
+          headers: supabaseHeaders(),
+          body: JSON.stringify(rows),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.cloudStatus = 'connected';
+        state.lastSyncTime = Date.now();
+      } catch (err) {
+        console.error('Supabase push failed:', err);
+        state.cloudStatus = 'error';
+      }
+      updateCloudSyncIndicators();
+    }
+
+    async function pushSingleLogToCloud(logObj) {
+      if (!state.cloudDbUrl || !logObj || !logObj.id) return;
+      state.cloudStatus = 'syncing';
+      updateCloudSyncIndicators();
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/pfss_store`, {
+          method: 'POST',
+          headers: supabaseHeaders(),
+          body: JSON.stringify([{ id: `log_${logObj.id}`, data: logObj, updated_at: Date.now() }]),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.cloudStatus = 'connected';
+        state.lastSyncTime = Date.now();
+      } catch (err) {
+        console.error('Supabase log push failed:', err);
+        state.cloudStatus = 'error';
+      }
+      updateCloudSyncIndicators();
+    }
+
+    async function pullFromCloud(silent = true) {
+      if (!state.cloudDbUrl) return false;
+      if (!silent) {
+        state.cloudStatus = 'syncing';
+        updateCloudSyncIndicators();
+      }
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/pfss_store?select=*`, {
+          headers: supabaseHeaders(),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = await res.json();
+
+        const configRow = rows.find((r) => r.id === 'config');
+        if (!configRow || !configRow.data) {
+          await pushAllToCloud();
+          if (!silent) showToast('Initialized Supabase with current data!', 'success');
+          return true;
+        }
+
+        const cfg = configRow.data;
+        if (Array.isArray(cfg.sites) && cfg.sites.length) state.sites = cfg.sites;
+        if (Array.isArray(cfg.employees) && cfg.employees.length) state.employees = cfg.employees;
+        if (Array.isArray(cfg.assignments)) state.assignments = cfg.assignments;
+        if (cfg.settings) state.settings = { ...DEFAULT_SETTINGS, ...cfg.settings };
+
+        const remoteLogs = rows
+          .filter((r) => r.id.startsWith('log_') && r.data)
+          .map((r) => r.data);
+        state.logs = logsMapToArray(remoteLogs);
+
+        saveData({ skipCloud: true });
+        state.cloudStatus = 'connected';
+        state.lastSyncTime = Date.now();
+        updateCloudSyncIndicators();
+
+        const modalOpen = !document.getElementById('modalBackdrop').classList.contains('hidden');
+        if (!modalOpen) {
+          if (!state.session) renderQuickDemoButtons();
+          else if (state.activeTab === 'admin-dashboard') renderAdminDashboard();
+          else if (state.activeTab === 'admin-roster') renderRosterView();
+          else if (state.activeTab === 'emp-shifts') renderEmployeeShiftsView();
+          else if (state.activeTab === 'emp-history') renderEmployeeHistoryView();
+          else if (state.activeTab === 'emp-checkin') renderEmployeeActiveState();
+        }
+        if (!silent) showToast('Synced latest live data from Supabase!', 'success');
+        return true;
+      } catch (err) {
+        console.error('Supabase pull failed:', err);
+        state.cloudStatus = 'error';
+        updateCloudSyncIndicators();
+        if (!silent) showToast('Supabase sync failed. Check that you ran the SQL table query.', 'error');
+        return false;
+      }
+    }
+
+    async function connectCloudDatabase() {
+      state.cloudDbUrl = SUPABASE_URL;
+      await pullFromCloud(false);
+    }
+
+    function disconnectCloudDatabase() {
+      showToast('Supabase is hardcoded into this app file.', 'info');
+    }
+
+    function handleHeaderSyncClick() {
+      pullFromCloud(false);
+    }
+
+    function copyShareableCloudLink() {
+      const link = `${window.location.origin}${window.location.pathname}`;
+      copyTextToClipboard(link, 'Copied app link! Because Supabase is built-in, all phones connect automatically.');
+    }
+
+    /* =========================================================================
+       AUTHENTICATION (EMPLOYEE LOGIN & ADMIN PIN LOCK)
+       ========================================================================= */
+    function setLoginMode(mode) {
+      const empForm = document.getElementById('employeeLoginForm');
+      const admForm = document.getElementById('adminLoginForm');
+      const btnEmp = document.getElementById('tabBtnEmpLogin');
+      const btnAdm = document.getElementById('tabBtnAdminLogin');
+
+      if (mode === 'admin') {
+        empForm.classList.add('hidden');
+        admForm.classList.remove('hidden');
+        btnAdm.className = 'min-h-[46px] rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-gold-500 text-obsidian-950 shadow';
+        btnEmp.className = 'min-h-[46px] rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-stone-400 hover:text-white';
+      } else {
+        admForm.classList.add('hidden');
+        empForm.classList.remove('hidden');
+        btnEmp.className = 'min-h-[46px] rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-gold-500 text-obsidian-950 shadow';
+        btnAdm.className = 'min-h-[46px] rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-stone-400 hover:text-white';
+      }
+    }
+
+    function toggleQuickDemoDrawer() {
+      const list = document.getElementById('quickDemoList');
+      const chev = document.getElementById('quickDemoChevron');
+      const isHidden = list.classList.toggle('hidden');
+      if (chev) chev.style.transform = isHidden ? '' : 'rotate(180deg)';
+    }
+
+    function renderQuickDemoButtons() {
+      const list = document.getElementById('quickDemoList');
+      if (!list) return;
+      list.innerHTML = state.employees.map((emp) => `
+        <button type="button" onclick="quickLoginEmployee('${escapeHtml(emp.id)}')"
+          class="w-full p-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 flex items-center justify-between text-left transition">
+          <div>
+            <div class="text-xs font-extrabold text-white">${escapeHtml(emp.name)}</div>
+            <div class="text-[10px] text-stone-400">${escapeHtml(emp.role)} • ${escapeHtml(emp.id)} • PIN: ${escapeHtml(emp.pin)}</div>
+          </div>
+          <span class="px-2 py-1 rounded-lg bg-gold-500/20 text-gold-400 text-[10px] font-extrabold">Tap In</span>
+        </button>
+      `).join('');
+    }
+
+    function quickLoginEmployee(empId) {
+      state.session = { role: 'employee', employeeId: empId };
+      saveData({ skipCloud: true });
+      enterAuthenticatedApp();
+    }
+
+    function handleEmployeeLogin(event) {
+      event.preventDefault();
+      const ident = document.getElementById('empLoginIdentifier').value.trim().toLowerCase();
+      const pin = document.getElementById('empLoginPin').value.trim();
+
+      const emp = state.employees.find(
+        (e) =>
+          (e.id.toLowerCase() === ident || String(e.phone).replace(/\D/g, '') === ident.replace(/\D/g, '')) &&
+          String(e.pin) === pin
+      );
+
+      if (!emp) {
+        showToast('Invalid Employee ID/Mobile or 4-digit PIN.', 'error');
+        return;
+      }
+      state.session = { role: 'employee', employeeId: emp.id };
+      saveData({ skipCloud: true });
+      document.getElementById('empLoginPin').value = '';
+      enterAuthenticatedApp();
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin !== String(state.settings.adminPin || '1234')) {
+        showToast('Incorrect Admin PIN.', 'error');
+        return;
+      }
+      state.session = { role: 'admin' };
+      saveData({ skipCloud: true });
+      document.getElementById('adminPinInput').value = '';
+      enterAuthenticatedApp();
+    }
+
+    function handleLogout() {
+      stopCamera();
+      state.session = null;
+      saveData({ skipCloud: true });
+      showLoginScreen();
+    }
+
+    function showLoginScreen() {
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      renderBrandEmblems();
+      renderQuickDemoButtons();
+      refreshIcons();
+    }
+
+    function enterAuthenticatedApp() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+
+      const badge = document.getElementById('headerRoleBadge');
+      if (state.session.role === 'admin') {
+        badge.textContent = 'ADMIN';
+        buildNavigation([
+          { id: 'admin-dashboard', label: 'Dashboard', icon: 'layout-dashboard' },
+          { id: 'admin-roster', label: 'Roster', icon: 'calendar-clock' },
+          { id: 'admin-sites', label: 'Sites', icon: 'map-pin' },
+          { id: 'admin-staff', label: 'Staff', icon: 'users' },
+          { id: 'admin-settings', label: 'Settings', icon: 'settings' },
+        ]);
+        switchTab('admin-dashboard');
+      } else {
+        const emp = getCurrentEmployee();
+        if (!emp) {
+          handleLogout();
+          return;
+        }
+        badge.textContent = emp.role.toUpperCase();
+        buildNavigation([
+          { id: 'emp-checkin', label: 'Check-In', icon: 'map-pin-check' },
+          { id: 'emp-shifts', label: 'My Shifts', icon: 'calendar' },
+          { id: 'emp-history', label: 'History', icon: 'history' },
+        ]);
+        switchTab('emp-checkin');
+      }
+      renderBrandEmblems();
+      updateCloudSyncIndicators();
+      refreshIcons();
+    }
+
+    function buildNavigation(items) {
+      const desktop = document.getElementById('desktopNav');
+      const mobileInner = document.getElementById('mobileBottomNavInner');
+      mobileInner.style.gridTemplateColumns = `repeat(${items.length}, minmax(0, 1fr))`;
+
+      desktop.innerHTML = items.map((item) => `
+        <button type="button" data-nav-id="${item.id}" onclick="switchTab('${item.id}')"
+          class="nav-btn-desktop px-3 py-2 rounded-xl text-xs font-bold text-stone-300 hover:text-white hover:bg-obsidian-800 flex items-center gap-1.5 transition">
+          <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+
+      mobileInner.innerHTML = items.map((item) => `
+        <button type="button" data-nav-id="${item.id}" onclick="switchTab('${item.id}')"
+          class="nav-btn-mobile min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-bold text-stone-400 transition">
+          <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function switchTab(tabId) {
+      stopCamera();
+      state.activeTab = tabId;
+      document.querySelectorAll('main > section').forEach((sec) => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn-desktop').forEach((btn) => {
+        const active = btn.getAttribute('data-nav-id') === tabId;
+        btn.className = active
+          ? 'nav-btn-desktop px-3 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-obsidian-950 flex items-center gap-1.5 transition shadow'
+          : 'nav-btn-desktop px-3 py-2 rounded-xl text-xs font-bold text-stone-300 hover:text-white hover:bg-obsidian-800 flex items-center gap-1.5 transition';
+      });
+
+      document.querySelectorAll('.nav-btn-mobile').forEach((btn) => {
+        const active = btn.getAttribute('data-nav-id') === tabId;
+        btn.className = active
+          ? 'nav-btn-mobile min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-extrabold text-gold-400 bg-obsidian-800 transition'
+          : 'nav-btn-mobile min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-bold text-stone-400 transition';
+      });
+
+      if (tabId === 'emp-checkin') renderEmployeeCheckInView();
+      else if (tabId === 'emp-shifts') renderEmployeeShiftsView();
+      else if (tabId === 'emp-history') renderEmployeeHistoryView();
+      else if (tabId === 'admin-dashboard') renderAdminDashboard();
+      else if (tabId === 'admin-roster') renderRosterView();
+      else if (tabId === 'admin-sites') renderSitesView();
+      else if (tabId === 'admin-staff') renderStaffView();
+      else if (tabId === 'admin-settings') renderSettingsView();
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      refreshIcons();
+    }
+
+    /* =========================================================================
+       EMPLOYEE FIELD VIEW: CHECK-IN, GPS, RADAR & SELFIE
+       ========================================================================= */
+    function getCurrentEmployee() {
+      if (!state.session || state.session.role !== 'employee') return null;
+      return state.employees.find((e) => e.id === state.session.employeeId) || null;
+    }
+
+    function getActiveLogForEmployee(empId) {
+      return state.logs.find((l) => l.employeeId === empId && !l.checkOutTime) || null;
+    }
+
+    function getMatchingAssignment(empId, siteId, shiftId) {
+      const today = getTodayISO();
+      return state.assignments.find(
+        (a) =>
+          a.employeeId === empId &&
+          a.siteId === siteId &&
+          a.shiftId === shiftId &&
+          (a.scheduleType === 'Daily' || a.specificDate === today)
+      ) || null;
+    }
+
+    function evaluatePunctuality(shift) {
+      if (!shift || !shift.start) return { status: 'On Time', lateMins: 0 };
+      const [h, m] = shift.start.split(':').map(Number);
+      const now = new Date();
+      const startDt = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
+      const diffMins = Math.floor((now - startDt) / 60000);
+      const grace = Number(shift.graceMins || 15);
+      if (diffMins > grace && diffMins < 360) {
+        return { status: 'Late', lateMins: diffMins };
+      }
+      return { status: 'On Time', lateMins: 0 };
+    }
+
+    function renderEmployeeCheckInView() {
+      const emp = getCurrentEmployee();
+      if (!emp) return;
+
+      const initials = emp.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('empAvatarInitials').textContent = initials;
+      document.getElementById('empHeaderName').textContent = emp.name;
+      document.getElementById('empHeaderRole').textContent = emp.role;
+      document.getElementById('empHeaderId').textContent = emp.id;
+
+      // Toggle simulator visibility based on admin setting
+      const simWrap = document.getElementById('demoSimulatorWrapper');
+      if (simWrap) simWrap.classList.toggle('hidden', !!state.settings.hideDemoSimulator);
+
+      const reqLabel = document.getElementById('selfieReqLabel');
+      if (reqLabel) {
+        reqLabel.textContent = state.settings.mandatorySelfie ? 'Required' : 'Optional';
+        reqLabel.className = state.settings.mandatorySelfie ? 'text-[11px] font-extrabold text-amber-600' : 'text-[11px] font-bold text-stone-500';
+      }
+
+      // Populate Site Dropdown (default to employee's first assigned site)
+      const siteSelect = document.getElementById('empSiteSelect');
+      const empAssignments = state.assignments.filter((a) => a.employeeId === emp.id);
+      if (!state.selectedSiteId || !state.sites.some((s) => s.id === state.selectedSiteId)) {
+        state.selectedSiteId = (empAssignments[0] && empAssignments[0].siteId) || (state.sites[0] && state.sites[0].id) || '';
+      }
+
+      siteSelect.innerHTML = state.sites.map((s) =>
+        `<option value="${escapeHtml(s.id)}" ${s.id === state.selectedSiteId ? 'selected' : ''}>${escapeHtml(s.name)}</option>`
+      ).join('');
+
+      populateEmpShiftDropdown();
+      renderEmployeeActiveState();
+    }
+
+    function populateEmpShiftDropdown() {
+      const emp = getCurrentEmployee();
+      const site = state.sites.find((s) => s.id === state.selectedSiteId);
+      const shiftSelect = document.getElementById('empShiftSelect');
+      if (!site || !shiftSelect) return;
+
+      const empAsgn = state.assignments.find((a) => a.employeeId === emp.id && a.siteId === site.id);
+      if (!state.selectedShiftId || !site.shifts.some((sh) => sh.id === state.selectedShiftId)) {
+        state.selectedShiftId = (empAsgn && empAsgn.shiftId) || (site.shifts[0] && site.shifts[0].id) || '';
+      }
+
+      shiftSelect.innerHTML = site.shifts.map((sh) =>
+        `<option value="${escapeHtml(sh.id)}" ${sh.id === state.selectedShiftId ? 'selected' : ''}>${escapeHtml(sh.name)} (${sh.start}–${sh.end})</option>`
+      ).join('');
+
+      updateShiftMetaAndGpsUI();
+    }
+
+    function onEmpSiteOrShiftChange() {
+      state.selectedSiteId = document.getElementById('empSiteSelect').value;
+      const site = state.sites.find((s) => s.id === state.selectedSiteId);
+      const currentShiftVal = document.getElementById('empShiftSelect').value;
+      if (site && site.shifts.some((sh) => sh.id === currentShiftVal)) {
+        state.selectedShiftId = currentShiftVal;
+      } else {
+        state.selectedShiftId = '';
+        populateEmpShiftDropdown();
+        return;
+      }
+      updateShiftMetaAndGpsUI();
+    }
+
+    function updateShiftMetaAndGpsUI() {
+      const emp = getCurrentEmployee();
+      const site = state.sites.find((s) => s.id === state.selectedSiteId);
+      if (!emp || !site) return;
+      const shift = site.shifts.find((sh) => sh.id === state.selectedShiftId) || site.shifts[0];
+
+      document.getElementById('gpsRadiusTag').textContent = `Radius: ${site.radius}m`;
+
+      const match = getMatchingAssignment(emp.id, site.id, shift ? shift.id : '');
+      const schedBadge = document.getElementById('checkinScheduleBadge');
+      const noteBox = document.getElementById('empDutyNoteBox');
+      const noteText = document.getElementById('empDutyNoteText');
+
+      if (match) {
+        schedBadge.textContent = 'Scheduled';
+        schedBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800';
+        if (match.dutyNotes) {
+          noteBox.classList.remove('hidden');
+          noteText.textContent = `Post Duty: ${match.dutyNotes}`;
+        } else {
+          noteBox.classList.add('hidden');
+        }
+      } else {
+        schedBadge.textContent = 'Relief / Unscheduled';
+        schedBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800';
+        noteBox.classList.add('hidden');
+      }
+
+      const punct = evaluatePunctuality(shift);
+      const pBadge = document.getElementById('checkinPunctualityBadge');
+      if (punct.status === 'Late') {
+        pBadge.textContent = `Late by ${punct.lateMins} mins`;
+        pBadge.className = 'font-extrabold text-amber-600';
+      } else {
+        pBadge.textContent = 'On Time';
+        pBadge.className = 'font-extrabold text-emerald-700';
+      }
+
+      if (state.employeeLat !== null && state.employeeLng !== null) {
+        state.computedDistance = haversineMeters(site.lat, site.lng, state.employeeLat, state.employeeLng);
+      }
+      renderGpsStatusUI();
+      drawRadarCanvas();
+    }
+
+    function renderEmployeeActiveState() {
+      const emp = getCurrentEmployee();
+      if (!emp) return;
+      const activeLog = getActiveLogForEmployee(emp.id);
+      const pill = document.getElementById('empDutyStatusPill');
+      const activeCard = document.getElementById('empActiveShiftCard');
+      const flow = document.getElementById('empCheckInFlow');
+
+      if (activeLog) {
+        pill.textContent = 'On Duty';
+        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0';
+        activeCard.classList.remove('hidden');
+        flow.classList.add('hidden');
+
+        document.getElementById('activeShiftSite').textContent = activeLog.siteName;
+        document.getElementById('activeShiftDetails').textContent = `${activeLog.shiftLabel} • Checked in at ${formatTime(activeLog.checkInTime)}`;
+        document.getElementById('activeShiftTimer').textContent = formatElapsed(Date.now() - activeLog.checkInTime);
+        document.getElementById('activeShiftMeta').innerHTML = `
+          <div class="rounded-xl bg-white/80 border border-emerald-200 p-2.5">
+            <div class="text-[10px] font-bold uppercase text-stone-500">Geofence</div>
+            <div class="font-extrabold text-obsidian-900 mt-0.5">${activeLog.verified ? 'Verified' : 'Override'} (${activeLog.distanceMeters}m)</div>
+          </div>
+          <div class="rounded-xl bg-white/80 border border-emerald-200 p-2.5">
+            <div class="text-[10px] font-bold uppercase text-stone-500">Duty / Punctuality</div>
+            <div class="font-extrabold text-obsidian-900 mt-0.5">${escapeHtml(activeLog.punctuality)} • ${escapeHtml(activeLog.dutyType)}</div>
+          </div>
+        `;
+      } else {
+        pill.textContent = 'Off Duty';
+        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-stone-800 text-stone-300 shrink-0';
+        activeCard.classList.add('hidden');
+        flow.classList.remove('hidden');
+      }
+      refreshIcons();
+    }
+
+    function requestRealDeviceGps() {
+      if (!navigator.geolocation) {
+        showToast('GPS is not supported on this browser.', 'error');
+        return;
+      }
+      const btn = document.getElementById('btnGetRealGps');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Acquiring GPS signal...</span>';
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.employeeLat = pos.coords.latitude;
+          state.employeeLng = pos.coords.longitude;
+          state.gpsSource = 'Real GPS';
+          const site = state.sites.find((s) => s.id === state.selectedSiteId);
+          if (site) {
+            state.computedDistance = haversineMeters(site.lat, site.lng, state.employeeLat, state.employeeLng);
+          }
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="crosshair" class="w-4 h-4"></i><span>Refresh My GPS Location</span>';
+          renderGpsStatusUI();
+          drawRadarCanvas();
+          refreshIcons();
+          showToast('Live GPS coordinates captured!', 'success');
+        },
+        (err) => {
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="crosshair" class="w-4 h-4"></i><span>Get My GPS Location</span>';
+          refreshIcons();
+          showToast(`GPS Error: ${err.message}. Ensure Location & HTTPS are enabled.`, 'error');
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    function toggleSimulatorDrawer() {
+      const drawer = document.getElementById('simulatorDrawer');
+      const chev = document.getElementById('simChevron');
+      const isHidden = drawer.classList.toggle('hidden');
+      if (chev) chev.style.transform = isHidden ? '' : 'rotate(180deg)';
+      if (!isHidden) {
+        setTimeout(() => {
+          resizeRadarCanvas();
+          drawRadarCanvas();
+        }, 40);
+      }
+    }
+
+    function simulatePresetDistance(meters) {
+      const site = state.sites.find((s) => s.id === state.selectedSiteId);
+      if (!site) return;
+      const pt = offsetLatLng(site.lat, site.lng, meters, state.radarAngle);
+      state.employeeLat = pt.lat;
+      state.employeeLng = pt.lng;
+      state.computedDistance = Math.round(meters);
+      state.gpsSource = 'Simulated GPS';
+      const slider = document.getElementById('simDistanceSlider');
+      if (slider) slider.value = Math.min(500, Math.round(meters));
+      const label = document.getElementById('simSliderLabel');
+      if (label) label.textContent = `${Math.round(meters)}m`;
+      renderGpsStatusUI();
+      drawRadarCanvas();
+    }
+
+    function renderGpsStatusUI() {
+      const site = state.sites.find((s) => s.id === state.selectedSiteId);
+      const banner = document.getElementById('gpsStatusBanner');
+      const iconWrap = document.getElementById('gpsStatusIconWrap');
+      const title = document.getElementById('gpsStatusTitle');
+      const sub = document.getElementById('gpsStatusSub');
+      const ovBox = document.getElementById('overrideBox');
+
+      if (!site || state.computedDistance === null) {
+        banner.className = 'rounded-xl p-3.5 border bg-stone-50 border-stone-200 flex items-center gap-3';
+        iconWrap.className = 'w-10 h-10 rounded-xl bg-stone-200 text-stone-600 flex items-center justify-center shrink-0';
+        title.textContent = 'Location Not Verified Yet';
+        sub.textContent = 'Tap "Get My GPS Location" to verify site geofence.';
+        ovBox.classList.add('hidden');
+        updateCheckInButtonState();
+        return;
+      }
+
+      const isInside = state.computedDistance <= site.radius;
+      if (isInside) {
+        banner.className = 'rounded-xl p-3.5 border bg-emerald-50 border-emerald-300 flex items-center gap-3';
+        iconWrap.className = 'w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0';
+        title.textContent = `Inside Geofence — ${state.computedDistance}m away`;
+        sub.textContent = `Allowed: ${site.radius}m • Source: ${state.gpsSource}`;
+        ovBox.classList.add('hidden');
+      } else {
+        banner.className = 'rounded-xl p-3.5 border bg-red-50 border-red-300 flex items-center gap-3';
+        iconWrap.className = 'w-10 h-10 rounded-xl bg-[#DC2626] text-white flex items-center justify-center shrink-0';
+        title.textContent = `Outside Geofence — ${state.computedDistance}m away`;
+        sub.textContent = `Exceeds ${site.radius}m limit • Source: ${state.gpsSource}`;
+        ovBox.classList.remove('hidden');
+      }
+      updateCheckInButtonState();
+    }
+
+    function updateCheckInButtonState() {
+      const btn = document.getElementById('btnEmployeeCheckIn');
+      const site = state.sites.find((s) => s.id === state.selectedSiteId);
+      if (!btn || !site) return;
+
+      const hasGps = state.computedDistance !== null;
+      const isInside = hasGps && state.computedDistance <= site.radius;
+      const ovOn = document.getElementById('overrideToggle').checked;
+      const ovNote = document.getElementById('overrideNoteInput').value.trim();
+      const gpsOk = isInside || (hasGps && ovOn && ovNote.length >= 3);
+      const selfieOk = !state.settings.mandatorySelfie || !!state.capturedPhotoDataUrl;
+
+      btn.disabled = !(gpsOk && selfieOk);
+    }
+
+    /* Interactive HTML5 Canvas Radar */
+    function resizeRadarCanvas() {
+      const canvas = document.getElementById('radarCanvas');
+      if (!canvas || !canvas.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width > 0) {
+        canvas.width = rect.width;
+        canvas.height = 192;
+      }
+    }
+
+    function drawRadarCanvas() {
+      const canvas = document.getElementById('radarCanvas');
+      if (!canvas || canvas.offsetParent === null) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const maxR = Math.min(cx, cy) - 14;
+      const site = state.sites.find((s) => s.id === state.selectedSiteId);
+      if (!site) return;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#0D0E10';
+      ctx.fillRect(0, 0, w, h);
+
+      const maxDisplayMeters = Math.max(site.radius * 2.2, 400);
+      const fencePx = (site.radius / maxDisplayMeters) * maxR;
+
+      // Grid rings
+      [0.33, 0.66, 1].forEach((f) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, maxR * f, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+
+      // Geofence zone
+      ctx.beginPath();
+      ctx.arc(cx, cy, fencePx, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(229, 184, 83, 0.14)';
+      ctx.fill();
+      ctx.strokeStyle = '#E5B853';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Site center pin
+      ctx.beginPath();
+      ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#E5B853';
+      ctx.fill();
+
+      // Employee dot
+      if (state.computedDistance !== null) {
+        const clamped = Math.min(state.computedDistance, maxDisplayMeters);
+        const pxDist = (clamped / maxDisplayMeters) * maxR;
+        const ex = cx + Math.sin(state.radarAngle) * pxDist;
+        const ey = cy - Math.cos(state.radarAngle) * pxDist;
+        const inside = state.computedDistance <= site.radius;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(ex, ey);
+        ctx.strokeStyle = inside ? 'rgba(22,163,74,0.6)' : 'rgba(220,38,38,0.6)';
+        ctx.setLineDash([4, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.beginPath();
+        ctx.arc(ex, ey, 7, 0, Math.PI * 2);
+        ctx.fillStyle = inside ? '#16A34A' : '#DC2626';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const lbl = document.getElementById('radarCoordsLabel');
+        if (lbl) lbl.textContent = `${state.computedDistance}m`;
+      }
+    }
+
+    function bindRadarEvents() {
+      const canvas = document.getElementById('radarCanvas');
+      if (!canvas) return;
+      let dragging = false;
+
+      const handlePoint = (clientX, clientY) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left - canvas.width / 2;
+        const y = clientY - rect.top - canvas.height / 2;
+        const maxR = Math.min(canvas.width, canvas.height) / 2 - 14;
+        const site = state.sites.find((s) => s.id === state.selectedSiteId);
+        if (!site) return;
+
+        const maxDisplayMeters = Math.max(site.radius * 2.2, 400);
+        const pxDist = Math.min(Math.hypot(x, y), maxR);
+        const meters = Math.round((pxDist / maxR) * maxDisplayMeters);
+        state.radarAngle = Math.atan2(x, -y);
+        simulatePresetDistance(meters);
+      };
+
+      canvas.addEventListener('mousedown', (e) => { dragging = true; handlePoint(e.clientX, e.clientY); });
+      window.addEventListener('mousemove', (e) => { if (dragging) handlePoint(e.clientX, e.clientY); });
+      window.addEventListener('mouseup', () => { dragging = false; });
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) { dragging = true; handlePoint(e.touches[0].clientX, e.touches[0].clientY); }
+      }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (dragging && e.touches[0]) handlePoint(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener('touchend', () => { dragging = false; });
+
+      window.addEventListener('resize', () => { resizeRadarCanvas(); drawRadarCanvas(); });
+    }
+
+    /* Camera Selfie & Digital Badge Proof */
+    async function openCameraSelfie() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Camera unavailable. Using Digital Badge instead.', 'warning');
+        generateDigitalBadgeStamp();
+        return;
+      }
+      try {
+        stopCamera();
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+        state.cameraStream = stream;
+        const video = document.getElementById('cameraVideo');
+        video.srcObject = stream;
+        document.getElementById('cameraContainer').classList.remove('hidden');
+      } catch (err) {
+        showToast('Camera permission denied. You can use Digital Badge.', 'warning');
+      }
+    }
+
+    function stopCamera() {
+      if (state.cameraStream) {
+        state.cameraStream.getTracks().forEach((t) => t.stop());
+        state.cameraStream = null;
+      }
+      const box = document.getElementById('cameraContainer');
+      if (box) box.classList.add('hidden');
+    }
+
+    function captureSelfieFrame() {
+      const video = document.getElementById('cameraVideo');
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 240;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(20,21,24,0.75)';
+      ctx.fillRect(0, 206, 320, 34);
+      ctx.fillStyle = '#E5B853';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText(`PFSS • ${new Date().toLocaleTimeString()} • ${state.computedDistance ?? '--'}m`, 10, 227);
+
+      state.capturedPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+      state.capturedPhotoLabel = `Live Selfie (${formatTime(Date.now())})`;
+      stopCamera();
+      showCapturedProof();
+    }
+
+    function generateDigitalBadgeStamp() {
+      const emp = getCurrentEmployee();
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 180;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#141518';
+      ctx.fillRect(0, 0, 320, 180);
+      ctx.strokeStyle = '#E5B853';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(6, 6, 308, 168);
+
+      ctx.fillStyle = '#E5B853';
+      ctx.font = '900 15px Inter, sans-serif';
+      ctx.fillText('PUBLIC FORCE SECURITY', 20, 42);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 18px Inter, sans-serif';
+      ctx.fillText(emp ? emp.name : 'Staff Member', 20, 82);
+      ctx.fillStyle = '#D6D3D1';
+      ctx.font = '600 12px Inter, sans-serif';
+      ctx.fillText(`${emp ? emp.id : ''} • ${emp ? emp.role : ''}`, 20, 106);
+      ctx.fillStyle = '#4ADE80';
+      ctx.font = 'bold 12px monospace';
+      ctx.fillText(`VERIFIED ${new Date().toLocaleString()}`, 20, 146);
+
+      state.capturedPhotoDataUrl = canvas.toDataURL('image/png');
+      state.capturedPhotoLabel = `Digital Badge (${formatTime(Date.now())})`;
+      showCapturedProof();
+    }
+
+    function showCapturedProof() {
+      document.getElementById('capturedProofImg').src = state.capturedPhotoDataUrl;
+      document.getElementById('capturedProofLabel').textContent = state.capturedPhotoLabel;
+      document.getElementById('capturedProofPreview').classList.remove('hidden');
+      updateCheckInButtonState();
+    }
+
+    function clearCapturedProof() {
+      state.capturedPhotoDataUrl = null;
+      state.capturedPhotoLabel = '';
+      document.getElementById('capturedProofPreview').classList.add('hidden');
+      updateCheckInButtonState();
+    }
+
+    /* Check-In & Check-Out Actions */
+    function handleEmployeeCheckIn() {
+      const emp = getCurrentEmployee();
+      const site = state.sites.find((s) => s.id === state.selectedSiteId);
+      if (!emp || !site || state.computedDistance === null) return;
+
+      const shift = site.shifts.find((sh) => sh.id === state.selectedShiftId) || site.shifts[0];
+      const isInside = state.computedDistance <= site.radius;
+      const ovOn = document.getElementById('overrideToggle').checked;
+      const ovNote = document.getElementById('overrideNoteInput').value.trim();
+      const punct = evaluatePunctuality(shift);
+      const match = getMatchingAssignment(emp.id, site.id, shift ? shift.id : '');
+
+      const newLog = {
+        id: 'LOG-' + Date.now(),
+        employeeId: emp.id,
+        employeeName: emp.name,
+        role: emp.role,
+        siteId: site.id,
+        siteName: site.name,
+        shiftId: shift ? shift.id : '',
+        shiftLabel: shift ? `${shift.name} (${shift.start} - ${shift.end})` : 'Unscheduled',
+        dateStr: getTodayISO(),
+        checkInTime: Date.now(),
+        checkOutTime: null,
+        distanceMeters: state.computedDistance,
+        allowedRadius: site.radius,
+        gpsLat: state.employeeLat,
+        gpsLng: state.employeeLng,
+        gpsSource: state.gpsSource,
+        verified: isInside,
+        punctuality: punct.status,
+        lateMins: punct.lateMins,
+        dutyType: match ? 'Scheduled' : 'Relief / Unscheduled',
+        dutyNotes: match ? match.dutyNotes : '',
+        override: !isInside && ovOn,
+        overrideNote: !isInside ? ovNote : '',
+        photoStamp: state.capturedPhotoLabel || 'No Photo',
+        photoDataUrl: state.capturedPhotoDataUrl || null,
+      };
+
+      state.logs.unshift(newLog);
+      saveData({ logOnly: newLog });
+
+      document.getElementById('overrideToggle').checked = false;
+      document.getElementById('overrideNoteInput').value = '';
+      clearCapturedProof();
+      renderEmployeeActiveState();
+      showToast(`Checked in at ${site.name}!`, 'success');
+    }
+
+    function handleEmployeeCheckOut() {
+      const emp = getCurrentEmployee();
+      if (!emp) return;
+      const activeLog = getActiveLogForEmployee(emp.id);
+      if (!activeLog) return;
+
+      activeLog.checkOutTime = Date.now();
+      saveData({ logOnly: activeLog });
+      renderEmployeeActiveState();
+      showToast(`Checked out! Total: ${getHoursWorked(activeLog).toFixed(2)} hrs`, 'success');
+    }
+
+    /* =========================================================================
+       EMPLOYEE VIEWS: MY SHIFTS & MY HISTORY
+       ========================================================================= */
+    function renderEmployeeShiftsView() {
+      const emp = getCurrentEmployee();
+      const container = document.getElementById('empShiftsList');
+      if (!emp || !container) return;
+
+      const list = state.assignments.filter((a) => a.employeeId === emp.id);
+      if (!list.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-stone-500 border border-stone-200">No shifts assigned yet. Contact your Supervisor.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((a) => {
+        const site = state.sites.find((s) => s.id === a.siteId);
+        const shift = site && site.shifts.find((sh) => sh.id === a.shiftId);
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-obsidian-900 text-sm">${escapeHtml(site ? site.name : 'Unknown Site')}</div>
+                <div class="text-xs text-stone-500">${escapeHtml(site ? site.address : '')}</div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-gold-100 text-obsidian-900 shrink-0">
+                ${a.scheduleType === 'Daily' ? 'Recurring Daily' : escapeHtml(a.specificDate)}
+              </span>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-bold text-obsidian-900 pt-1">
+              <i data-lucide="clock" class="w-4 h-4 text-gold-600"></i>
+              <span>${shift ? `${escapeHtml(shift.name)} (${shift.start} – ${shift.end})` : 'Shift'}</span>
+            </div>
+            ${a.dutyNotes ? `<div class="rounded-xl bg-warmgray px-3 py-2 text-xs text-stone-700"><strong>Post Note:</strong> ${escapeHtml(a.dutyNotes)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      refreshIcons();
+    }
+
+    function renderEmployeeHistoryView() {
+      const emp = getCurrentEmployee();
+      const container = document.getElementById('empHistoryList');
+      if (!emp || !container) return;
+
+      const myLogs = state.logs.filter((l) => l.employeeId === emp.id);
+      const totalHrs = myLogs.reduce((acc, l) => acc + getHoursWorked(l), 0);
+      document.getElementById('empTotalHoursPill').textContent = `${totalHrs.toFixed(1)} hrs`;
+
+      if (!myLogs.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-stone-500 border border-stone-200">No attendance punches recorded yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = myLogs.map((l) => `
+        <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-obsidian-900 text-sm">${escapeHtml(l.siteName)}</div>
+              <div class="text-[11px] text-stone-500">${formatDateShort(l.checkInTime)} • ${escapeHtml(l.shiftLabel)}</div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${l.checkOutTime ? 'bg-stone-100 text-stone-700' : 'bg-emerald-100 text-emerald-800'}">
+              ${l.checkOutTime ? `${getHoursWorked(l).toFixed(1)} hrs` : 'On Duty'}
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-stone-600">
+            <span>In: <strong>${formatTime(l.checkInTime)}</strong></span>
+            <span>•</span>
+            <span>Out: <strong>${l.checkOutTime ? formatTime(l.checkOutTime) : 'Active'}</strong></span>
+            <span>•</span>
+            <span class="${l.verified ? 'text-emerald-700' : 'text-amber-700'} font-bold">${l.verified ? 'GPS Verified' : 'Override'} (${l.distanceMeters}m)</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       ADMIN VIEW 1: DASHBOARD, KPIs, AUDIT & CSV EXPORT
+       ========================================================================= */
+    function resetAdminFilters() {
+      state.adminDeptFilter = 'All';
+      document.getElementById('adminSearchInput').value = '';
+      document.getElementById('adminSiteFilter').value = 'all';
+      document.getElementById('adminStatusFilter').value = 'all';
+      renderAdminDashboard();
+    }
+
+    function setAdminDeptFilter(dept) {
+      state.adminDeptFilter = dept;
+      renderAdminDashboard();
+    }
+
+    function renderAdminDashboard() {
+      const today = getTodayISO();
+      const onDutyCount = state.logs.filter((l) => !l.checkOutTime).length;
+      const todayCount = state.logs.filter((l) => l.dateStr === today).length;
+      const exceptions = state.logs.filter((l) => l.punctuality === 'Late' || l.override).length;
+      const totalHrs = state.logs.reduce((acc, l) => acc + getHoursWorked(l), 0);
+
+      document.getElementById('kpiOnDuty').textContent = onDutyCount;
+      document.getElementById('kpiTodayTotal').textContent = todayCount;
+      document.getElementById('kpiExceptions').textContent = exceptions;
+      document.getElementById('kpiTotalHours').textContent = `${totalHrs.toFixed(1)}h`;
+
+      // Site Filter Dropdown
+      const siteFilter = document.getElementById('adminSiteFilter');
+      const prevSite = siteFilter.value || 'all';
+      siteFilter.innerHTML = `<option value="all">All Sites</option>` +
+        state.sites.map((s) => `<option value="${escapeHtml(s.id)}" ${prevSite === s.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
+
+      // Department Headcount Pills
+      const allDepts = ['All', ...new Set([...DEPARTMENTS, ...state.employees.map((e) => e.role)])];
+      const pillsWrap = document.getElementById('deptHeadcountPills');
+      pillsWrap.innerHTML = allDepts.map((dept) => {
+        const count = dept === 'All'
+          ? state.logs.filter((l) => !l.checkOutTime).length
+          : state.logs.filter((l) => !l.checkOutTime && l.role === dept).length;
+        const active = state.adminDeptFilter === dept;
+        return `
+          <button type="button" onclick="setAdminDeptFilter('${escapeHtml(dept)}')"
+            class="px-3.5 py-2 rounded-full text-xs font-extrabold whitespace-nowrap border transition shrink-0 ${
+              active
+                ? 'bg-obsidian-900 text-gold-400 border-obsidian-900 shadow-sm'
+                : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
+            }">
+            ${escapeHtml(dept)} <span class="ml-1 opacity-75">(${count})</span>
+          </button>
+        `;
+      }).join('');
+
+      // Filter logs
+      const q = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
+      const sVal = siteFilter.value;
+      const stVal = document.getElementById('adminStatusFilter').value;
+
+      const filtered = state.logs.filter((l) => {
+        if (state.adminDeptFilter !== 'All' && l.role !== state.adminDeptFilter) return false;
+        if (sVal !== 'all' && l.siteId !== sVal) return false;
+        if (stVal === 'active' && l.checkOutTime) return false;
+        if (stVal === 'completed' && !l.checkOutTime) return false;
+        if (stVal === 'late' && l.punctuality !== 'Late') return false;
+        if (stVal === 'override' && !l.override) return false;
+        if (q) {
+          const hay = `${l.employeeName} ${l.employeeId} ${l.role} ${l.siteName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('adminLogsContainer');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-xs text-stone-500 border border-stone-200">No attendance logs match your filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((l) => `
+        <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-extrabold text-sm text-obsidian-900">${escapeHtml(l.employeeName)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 text-[10px] font-extrabold">${escapeHtml(l.role)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${l.checkOutTime ? 'bg-stone-100 text-stone-600' : 'bg-emerald-100 text-emerald-800'}">
+                ${l.checkOutTime ? `${getHoursWorked(l).toFixed(1)}h Done` : 'ON DUTY'}
+              </span>
+              ${l.punctuality === 'Late' ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">Late ${l.lateMins}m</span>` : ''}
+              ${l.override ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-100 text-red-700">Override</span>` : ''}
+            </div>
+            <div class="text-xs text-stone-600 font-medium">
+              ${escapeHtml(l.siteName)} • ${escapeHtml(l.shiftLabel)}
+            </div>
+            <div class="text-[11px] text-stone-500">
+              ${formatDateShort(l.checkInTime)} • In: <strong>${formatTime(l.checkInTime)}</strong> • Out: <strong>${l.checkOutTime ? formatTime(l.checkOutTime) : 'Active'}</strong> • ${l.distanceMeters}m (${escapeHtml(l.gpsSource || 'GPS')})
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="openAuditModal('${escapeHtml(l.id)}')"
+              class="min-h-[40px] px-3 rounded-xl bg-warmgray hover:bg-stone-200 border border-stone-300 text-obsidian-900 text-xs font-bold">
+              Audit
+            </button>
+            ${!l.checkOutTime ? `
+              <button type="button" onclick="forceCheckOutLog('${escapeHtml(l.id)}')"
+                class="min-h-[40px] px-3 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-[#DC2626] text-xs font-extrabold">
+                Force Out
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function forceCheckOutLog(logId) {
+      const target = state.logs.find((l) => l.id === logId);
+      if (!target || target.checkOutTime) return;
+      target.checkOutTime = Date.now();
+      saveData({ logOnly: target });
+      renderAdminDashboard();
+      showToast(`Checked out ${target.employeeName}.`, 'info');
+    }
+
+    function openAuditModal(logId) {
+      const l = state.logs.find((x) => x.id === logId);
+      if (!l) return;
+      const body = `
+        <div class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-warmgray"><div class="text-stone-500">Employee</div><div class="font-extrabold mt-0.5">${escapeHtml(l.employeeName)} (${escapeHtml(l.employeeId)})</div></div>
+            <div class="p-3 rounded-xl bg-warmgray"><div class="text-stone-500">Department</div><div class="font-extrabold mt-0.5">${escapeHtml(l.role)}</div></div>
+            <div class="p-3 rounded-xl bg-warmgray"><div class="text-stone-500">Site &amp; Shift</div><div class="font-extrabold mt-0.5">${escapeHtml(l.siteName)}</div></div>
+            <div class="p-3 rounded-xl bg-warmgray"><div class="text-stone-500">GPS Distance</div><div class="font-extrabold mt-0.5">${l.distanceMeters}m / ${l.allowedRadius}m</div></div>
+            <div class="p-3 rounded-xl bg-warmgray"><div class="text-stone-500">Check-In</div><div class="font-extrabold mt-0.5">${new Date(l.checkInTime).toLocaleString()}</div></div>
+            <div class="p-3 rounded-xl bg-warmgray"><div class="text-stone-500">Check-Out</div><div class="font-extrabold mt-0.5">${l.checkOutTime ? new Date(l.checkOutTime).toLocaleString() : 'Still Active'}</div></div>
+          </div>
+          ${l.overrideNote ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900"><strong>Override Reason:</strong> ${escapeHtml(l.overrideNote)}</div>` : ''}
+          ${l.photoDataUrl ? `<div><div class="font-bold text-stone-500 mb-1.5">Attached Proof (${escapeHtml(l.photoStamp)})</div><img src="${l.photoDataUrl}" class="w-full rounded-2xl border border-stone-200 max-h-60 object-contain bg-obsidian-950" /></div>` : '<div class="text-stone-500">No photo attached.</div>'}
+        </div>
+      `;
+      openModal('Attendance Audit Record', body);
+    }
+
+    function exportLogsToCsv() {
+      if (!state.logs.length) {
+        showToast('No attendance logs to export yet.', 'warning');
+        return;
+      }
+      const headers = ['Log ID', 'Date', 'Employee ID', 'Name', 'Department', 'Site', 'Shift', 'Duty Type', 'Check-In', 'Check-Out', 'Hours', 'Punctuality', 'Distance(m)', 'Verified', 'Override Note'];
+      const rows = state.logs.map((l) => [
+        l.id,
+        l.dateStr,
+        l.employeeId,
+        l.employeeName,
+        l.role,
+        l.siteName,
+        l.shiftLabel,
+        l.dutyType,
+        new Date(l.checkInTime).toLocaleTimeString(),
+        l.checkOutTime ? new Date(l.checkOutTime).toLocaleTimeString() : 'Active',
+        getHoursWorked(l).toFixed(2),
+        l.punctuality,
+        l.distanceMeters,
+        l.verified ? 'Yes' : 'No',
+        l.overrideNote || '',
+      ]);
+      const csv = [headers, ...rows].map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `PFSS_Attendance_${getTodayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Payroll CSV downloaded!', 'success');
+    }
+
+    /* =========================================================================
+       ADMIN VIEW 2: SHIFT ROSTER & ASSIGNMENT
+       ========================================================================= */
+    function renderRosterView() {
+      const container = document.getElementById('rosterListContainer');
+      if (!state.assignments.length) {
+        container.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-xs text-stone-500 border border-stone-200">No shift assignments yet. Tap "Assign Employee" to schedule staff.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.assignments.map((a) => {
+        const emp = state.employees.find((e) => e.id === a.employeeId);
+        const site = state.sites.find((s) => s.id === a.siteId);
+        const shift = site && site.shifts.find((sh) => sh.id === a.shiftId);
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-extrabold text-sm text-obsidian-900">${escapeHtml(emp ? emp.name : a.employeeId)}</div>
+                  <div class="text-[11px] text-stone-500">${escapeHtml(emp ? emp.role : '')} • ${escapeHtml(a.employeeId)}</div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-gold-100 text-obsidian-900 shrink-0">
+                  ${a.scheduleType === 'Daily' ? 'Daily' : escapeHtml(a.specificDate)}
+                </span>
+              </div>
+              <div class="text-xs font-bold text-obsidian-900 pt-1">
+                ${escapeHtml(site ? site.name : 'Unknown Site')} — ${shift ? `${escapeHtml(shift.name)} (${shift.start}–${shift.end})` : 'Shift'}
+              </div>
+              ${a.dutyNotes ? `<div class="text-xs text-stone-600 bg-warmgray rounded-xl px-3 py-2">${escapeHtml(a.dutyNotes)}</div>` : ''}
+            </div>
+            <div class="flex justify-end">
+              <button type="button" onclick="deleteAssignment('${escapeHtml(a.id)}')"
+                class="min-h-[36px] px-3 rounded-xl bg-red-50 hover:bg-red-100 text-[#DC2626] text-xs font-bold">
+                Remove
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAssignShiftModal() {
+      const empOpts = state.employees.map((e) => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.name)} (${escapeHtml(e.role)})</option>`).join('');
+      const siteOpts = state.sites.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
+
+      const body = `
+        <form onsubmit="submitNewAssignment(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Employee</label>
+            <select id="asgnEmp" class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-bold">${empOpts}</select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Client Site</label>
+            <select id="asgnSite" onchange="refreshAsgnShifts()" class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-bold">${siteOpts}</select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Shift Timing</label>
+            <select id="asgnShift" class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-bold"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Schedule</label>
+              <select id="asgnType" onchange="document.getElementById('asgnDateWrap').classList.toggle('hidden', this.value==='Daily')"
+                class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-bold">
+                <option value="Daily">Recurring Daily</option>
+                <option value="Date">Specific Date</option>
+              </select>
+            </div>
+            <div id="asgnDateWrap" class="hidden">
+              <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Date</label>
+              <input id="asgnDate" type="date" value="${getTodayISO()}" class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Duty Post / Instructions</label>
+            <input id="asgnNotes" type="text" placeholder="e.g. Lobby & Restrooms (Tower A)"
+              class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm" />
+          </div>
+          <button type="submit" class="w-full min-h-[48px] rounded-xl bg-gold-500 hover:bg-gold-600 text-obsidian-950 font-black text-sm">
+            Save Assignment
+          </button>
+        </form>
+      `;
+      openModal('Assign Employee to Shift', body);
+      refreshAsgnShifts();
+    }
+
+    function refreshAsgnShifts() {
+      const siteId = document.getElementById('asgnSite').value;
+      const site = state.sites.find((s) => s.id === siteId);
+      const sel = document.getElementById('asgnShift');
+      if (!site || !sel) return;
+      sel.innerHTML = site.shifts.map((sh) => `<option value="${escapeHtml(sh.id)}">${escapeHtml(sh.name)} (${sh.start}–${sh.end})</option>`).join('');
+    }
+
+    function submitNewAssignment(event) {
+      event.preventDefault();
+      state.assignments.unshift({
+        id: 'ASN-' + Date.now(),
+        employeeId: document.getElementById('asgnEmp').value,
+        siteId: document.getElementById('asgnSite').value,
+        shiftId: document.getElementById('asgnShift').value,
+        scheduleType: document.getElementById('asgnType').value,
+        specificDate: document.getElementById('asgnDate').value,
+        dutyNotes: document.getElementById('asgnNotes').value.trim(),
+      });
+      saveData();
+      closeModal();
+      renderRosterView();
+      showToast('Shift assignment saved!', 'success');
+    }
+
+    function deleteAssignment(id) {
+      state.assignments = state.assignments.filter((a) => a.id !== id);
+      saveData();
+      renderRosterView();
+      showToast('Assignment removed.', 'info');
+    }
+
+    /* =========================================================================
+       ADMIN VIEW 3: SITES, GEOFENCES & PER-SITE SHIFT TIMINGS
+       ========================================================================= */
+    function renderSitesView() {
+      const container = document.getElementById('sitesListContainer');
+      container.innerHTML = state.sites.map((site) => `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200 shadow-sm space-y-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-black text-base text-obsidian-900">${escapeHtml(site.name)}</h3>
+              <p class="text-xs text-stone-500">${escapeHtml(site.address)}</p>
+              <p class="text-[11px] font-mono text-stone-400 mt-0.5">${site.lat.toFixed(4)}, ${site.lng.toFixed(4)} • Radius ${site.radius}m</p>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" onclick="openEditSiteTimingsModal('${escapeHtml(site.id)}')"
+                class="min-h-[38px] px-3 rounded-xl bg-obsidian-900 text-gold-400 text-xs font-extrabold">
+                Edit Timings
+              </button>
+              <button type="button" onclick="deleteSite('${escapeHtml(site.id)}')"
+                class="min-h-[38px] px-2.5 rounded-xl bg-red-50 text-[#DC2626] text-xs font-bold">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 pt-2 border-t border-stone-100">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Configured Shifts</div>
+            ${site.shifts.map((sh) => `
+              <div class="flex items-center justify-between text-xs bg-warmgray rounded-xl px-3 py-2">
+                <span class="font-bold text-obsidian-900">${escapeHtml(sh.name)}</span>
+                <span class="font-mono text-stone-600">${sh.start} – ${sh.end} <span class="text-stone-400">(+${sh.graceMins}m grace)</span></span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      refreshIcons();
+    }
+
+    function openAddSiteModal() {
+      const body = `
+        <form onsubmit="submitNewSite(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Site Name</label>
+            <input id="newSiteName" type="text" required placeholder="e.g. Manyata Tech Park"
+              class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Address / Area</label>
+            <input id="newSiteAddr" type="text" required placeholder="Nagavara, Bengaluru"
+              class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Latitude</label>
+              <input id="newSiteLat" type="number" step="any" required value="12.9716"
+                class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Longitude</label>
+              <input id="newSiteLng" type="number" step="any" required value="77.5946"
+                class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-mono" />
+            </div>
+          </div>
+          <button type="button" onclick="fillNewSiteCurrentGps()"
+            class="w-full min-h-[42px] rounded-xl bg-obsidian-900 text-gold-400 text-xs font-extrabold">
+            Use My Current GPS Location
+          </button>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Geofence Radius (Meters)</label>
+            <input id="newSiteRadius" type="number" min="30" max="2000" value="150"
+              class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-bold" />
+          </div>
+          <button type="submit" class="w-full min-h-[48px] rounded-xl bg-gold-500 hover:bg-gold-600 text-obsidian-950 font-black text-sm">
+            Create Site
+          </button>
+        </form>
+      `;
+      openModal('Add Client Site', body);
+    }
+
+    function fillNewSiteCurrentGps() {
+      if (!navigator.geolocation) return showToast('GPS unavailable.', 'error');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          document.getElementById('newSiteLat').value = pos.coords.latitude.toFixed(6);
+          document.getElementById('newSiteLng').value = pos.coords.longitude.toFixed(6);
+          showToast('Coordinates filled!', 'success');
+        },
+        () => showToast('Could not fetch GPS location.', 'error')
+      );
+    }
+
+    function submitNewSite(event) {
+      event.preventDefault();
+      state.sites.push({
+        id: 'SITE-' + Date.now(),
+        name: document.getElementById('newSiteName').value.trim(),
+        address: document.getElementById('newSiteAddr').value.trim(),
+        lat: parseFloat(document.getElementById('newSiteLat').value),
+        lng: parseFloat(document.getElementById('newSiteLng').value),
+        radius: parseInt(document.getElementById('newSiteRadius').value, 10) || 150,
+        shifts: [
+          { id: 'SH-M', name: 'Morning Shift', start: '06:00', end: '14:00', graceMins: 15 },
+          { id: 'SH-A', name: 'Afternoon Shift', start: '14:00', end: '22:00', graceMins: 15 },
+          { id: 'SH-N', name: 'Night Shift', start: '22:00', end: '06:00', graceMins: 15 },
+        ],
+      });
+      saveData();
+      closeModal();
+      renderSitesView();
+      showToast('New client site added!', 'success');
+    }
+
+    function openEditSiteTimingsModal(siteId) {
+      const site = state.sites.find((s) => s.id === siteId);
+      if (!site) return;
+
+      const shiftRows = site.shifts.map((sh, idx) => `
+        <div class="p-3 rounded-xl bg-warmgray border border-stone-200 space-y-2">
+          <input type="text" id="shName_${idx}" value="${escapeHtml(sh.name)}" class="w-full min-h-[40px] rounded-lg border border-stone-300 bg-white px-2.5 text-xs font-bold" />
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[10px] font-bold text-stone-500">Start</label>
+              <input type="time" id="shStart_${idx}" value="${sh.start}" class="w-full min-h-[40px] rounded-lg border border-stone-300 bg-white px-2 text-xs font-mono" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-stone-500">End</label>
+              <input type="time" id="shEnd_${idx}" value="${sh.end}" class="w-full min-h-[40px] rounded-lg border border-stone-300 bg-white px-2 text-xs font-mono" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-stone-500">Grace (m)</label>
+              <input type="number" id="shGrace_${idx}" value="${sh.graceMins}" class="w-full min-h-[40px] rounded-lg border border-stone-300 bg-white px-2 text-xs font-mono" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const body = `
+        <form onsubmit="saveSiteTimings(event, '${escapeHtml(site.id)}')" class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Geofence Radius (Meters)</label>
+            <input id="editSiteRadius" type="number" min="30" max="2000" value="${site.radius}"
+              class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-bold" />
+          </div>
+          <div class="space-y-2.5">${shiftRows}</div>
+          <button type="submit" class="w-full min-h-[48px] rounded-xl bg-gold-500 hover:bg-gold-600 text-obsidian-950 font-black text-sm">
+            Save Site &amp; Timings
+          </button>
+        </form>
+      `;
+      openModal(`Edit ${site.name}`, body);
+    }
+
+    function saveSiteTimings(event, siteId) {
+      event.preventDefault();
+      const site = state.sites.find((s) => s.id === siteId);
+      if (!site) return;
+      site.radius = parseInt(document.getElementById('editSiteRadius').value, 10) || 150;
+      site.shifts.forEach((sh, idx) => {
+        sh.name = document.getElementById(`shName_${idx}`).value.trim() || sh.name;
+        sh.start = document.getElementById(`shStart_${idx}`).value || sh.start;
+        sh.end = document.getElementById(`shEnd_${idx}`).value || sh.end;
+        sh.graceMins = parseInt(document.getElementById(`shGrace_${idx}`).value, 10) || 15;
+      });
+      saveData();
+      closeModal();
+      renderSitesView();
+      showToast('Site timings updated!', 'success');
+    }
+
+    function deleteSite(siteId) {
+      if (state.sites.length <= 1) {
+        showToast('At least one site must remain.', 'warning');
+        return;
+      }
+      state.sites = state.sites.filter((s) => s.id !== siteId);
+      saveData();
+      renderSitesView();
+      showToast('Site removed.', 'info');
+    }
+
+    /* =========================================================================
+       ADMIN VIEW 4: STAFF DIRECTORY
+       ========================================================================= */
+    function renderStaffView() {
+      const roleSel = document.getElementById('staffRoleFilter');
+      const prevRole = roleSel.value || 'All';
+      const allRoles = ['All', ...new Set([...DEPARTMENTS, ...state.employees.map((e) => e.role)])];
+      roleSel.innerHTML = allRoles.map((r) => `<option value="${escapeHtml(r)}" ${prevRole === r ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('');
+
+      const q = (document.getElementById('staffSearchInput').value || '').trim().toLowerCase();
+      const filtered = state.employees.filter((e) => {
+        if (prevRole !== 'All' && e.role !== prevRole) return false;
+        if (q && !`${e.name} ${e.id} ${e.phone} ${e.role}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const container = document.getElementById('staffListContainer');
+      container.innerHTML = filtered.map((e) => `
+        <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm flex flex-col justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-start justify-between gap-2">
+              <div class="font-extrabold text-sm text-obsidian-900">${escapeHtml(e.name)}</div>
+              <span class="px-2 py-0.5 rounded-md bg-gold-100 text-obsidian-900 text-[10px] font-extrabold shrink-0">${escapeHtml(e.role)}</span>
+            </div>
+            <div class="text-xs text-stone-500 font-mono">${escapeHtml(e.id)} • ${escapeHtml(e.phone)}</div>
+            <div class="text-[11px] text-stone-400">PIN: <strong class="font-mono text-obsidian-900">${escapeHtml(e.pin)}</strong></div>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-stone-100">
+            <button type="button" onclick="copyEmployeeCredentials('${escapeHtml(e.id)}')"
+              class="flex-1 min-h-[38px] rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-gold-400 text-xs font-extrabold">
+              Copy Login
+            </button>
+            <button type="button" onclick="deleteEmployee('${escapeHtml(e.id)}')"
+              class="min-h-[38px] px-3 rounded-xl bg-red-50 hover:bg-red-100 text-[#DC2626] text-xs font-bold">
+              Remove
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function copyEmployeeCredentials(empId) {
+      const e = state.employees.find((x) => x.id === empId);
+      if (!e) return;
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const appUrl = state.cloudDbUrl ? `${base}?db=${encodeURIComponent(state.cloudDbUrl)}` : base;
+      const msg = `Public Force Security Services - GeoAttend Login\nName: ${e.name}\nEmployee ID: ${e.id}\nMobile: ${e.phone}\n4-Digit PIN: ${e.pin}\nApp Link: ${appUrl}`;
+      copyTextToClipboard(msg, `Copied ${e.name}'s login details for WhatsApp!`);
+    }
+
+    function openAddStaffModal() {
+      const deptOpts = DEPARTMENTS.map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('') + `<option value="__custom__">Other / Custom Role...</option>`;
+      const nextNum = 101 + state.employees.length;
+      const body = `
+        <form onsubmit="submitNewEmployee(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Full Name</label>
+            <input id="newEmpName" type="text" required placeholder="e.g. Rajeshwari K"
+              class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-bold" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Employee ID</label>
+              <input id="newEmpId" type="text" required value="PFSS-${nextNum}"
+                class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-mono font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">4-Digit PIN</label>
+              <input id="newEmpPin" type="text" inputmode="numeric" maxlength="4" required value="${Math.floor(1000 + Math.random() * 9000)}"
+                class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-mono font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Mobile Number</label>
+            <input id="newEmpPhone" type="tel" required placeholder="98450XXXXX"
+              class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Department / Role</label>
+            <select id="newEmpRole" onchange="document.getElementById('customRoleWrap').classList.toggle('hidden', this.value!=='__custom__')"
+              class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-bold">${deptOpts}</select>
+          </div>
+          <div id="customRoleWrap" class="hidden">
+            <label class="block text-[11px] font-bold uppercase text-stone-500 mb-1">Custom Role Name</label>
+            <input id="newEmpCustomRole" type="text" placeholder="e.g. Electrician, Gardener"
+              class="w-full min-h-[46px] rounded-xl border border-stone-300 bg-warmgray px-3 text-sm font-bold" />
+          </div>
+          <button type="submit" class="w-full min-h-[48px] rounded-xl bg-gold-500 hover:bg-gold-600 text-obsidian-950 font-black text-sm">
+            Add Employee
+          </button>
+        </form>
+      `;
+      openModal('Add New Employee', body);
+    }
+
+    function submitNewEmployee(event) {
+      event.preventDefault();
+      let role = document.getElementById('newEmpRole').value;
+      if (role === '__custom__') {
+        role = document.getElementById('newEmpCustomRole').value.trim() || 'General Staff';
+      }
+      state.employees.unshift({
+        id: document.getElementById('newEmpId').value.trim().toUpperCase(),
+        name: document.getElementById('newEmpName').value.trim(),
+        phone: document.getElementById('newEmpPhone').value.trim(),
+        pin: document.getElementById('newEmpPin').value.trim() || '1111',
+        role,
+      });
+      saveData();
+      closeModal();
+      renderStaffView();
+      showToast('Employee added to directory!', 'success');
+    }
+
+    function deleteEmployee(empId) {
+      state.employees = state.employees.filter((e) => e.id !== empId);
+      saveData();
+      renderStaffView();
+      showToast('Employee removed.', 'info');
+    }
+
+    /* =========================================================================
+       ADMIN VIEW 5: SETTINGS & INSTALL GUIDE
+       ========================================================================= */
+    function renderSettingsView() {
+      renderBrandEmblems();
+      document.getElementById('settingHideSimulator').checked = !!state.settings.hideDemoSimulator;
+      document.getElementById('settingMandatorySelfie').checked = !!state.settings.mandatorySelfie;
+      const dbInput = document.getElementById('cloudDbUrlInput');
+      if (dbInput) dbInput.value = state.cloudDbUrl || '';
+      updateCloudSyncIndicators();
+    }
+
+    function saveProductionSettings() {
+      state.settings.hideDemoSimulator = document.getElementById('settingHideSimulator').checked;
+      state.settings.mandatorySelfie = document.getElementById('settingMandatorySelfie').checked;
+      saveData();
+      showToast('Field settings updated!', 'success');
+    }
+
+    function updateAdminPin() {
+      const val = document.getElementById('newAdminPinInput').value.trim();
+      if (!/^\d{4}$/.test(val)) {
+        showToast('Enter exactly 4 digits for the Admin PIN.', 'error');
+        return;
+      }
+      state.settings.adminPin = val;
+      saveData();
+      document.getElementById('newAdminPinInput').value = '';
+      showToast('Admin PIN updated successfully!', 'success');
+    }
+
+    function openInstallModal() {
+      const body = `
+        <div class="space-y-4 text-xs text-stone-700 leading-relaxed">
+          <div class="p-3.5 rounded-2xl bg-obsidian-900 text-white space-y-1">
+            <div class="font-extrabold text-gold-400">Install PFSS GeoAttend as a Phone App</div>
+            <p class="text-stone-300">Works on Android &amp; iPhone directly from your HTTPS link (GitHub Pages / Netlify)—no Play Store fees required.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-warmgray border border-stone-200 space-y-1.5">
+            <div class="font-extrabold text-obsidian-900">Android (Google Chrome)</div>
+            <ol class="list-decimal list-inside space-y-1">
+              <li>Open the app link in <strong>Chrome</strong>.</li>
+              <li>Tap the <strong>three-dot menu (⋮)</strong> in the top-right corner.</li>
+              <li>Tap <strong>Add to Home screen</strong> → <strong>Install</strong>.</li>
+            </ol>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-warmgray border border-stone-200 space-y-1.5">
+            <div class="font-extrabold text-obsidian-900">iPhone (Safari)</div>
+            <ol class="list-decimal list-inside space-y-1">
+              <li>Open the app link in <strong>Safari</strong>.</li>
+              <li>Tap the <strong>Share</strong> button at the bottom of the screen.</li>
+              <li>Scroll down and tap <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      `;
+      openModal('Install on Employees\' Phones', body);
+    }
+
+    /* =========================================================================
+       MODAL & CLOCK LOOP
+       ========================================================================= */
+    function openModal(title, htmlBody) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = htmlBody;
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+      refreshIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    }
+
+    function updateClocksAndTimers() {
+      const now = new Date();
+      const clockEl = document.getElementById('headerLiveClock');
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleString([], {
+          weekday: 'short',
+          day: '2-digit',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        });
+      }
+
+      if (state.session && state.session.role === 'employee') {
+        const activeLog = getActiveLogForEmployee(state.session.employeeId);
+        const timerEl = document.getElementById('activeShiftTimer');
+        if (activeLog && timerEl) {
+          timerEl.textContent = formatElapsed(Date.now() - activeLog.checkInTime);
+        }
+      }
+    }
+
+    /* =========================================================================
+       BOOTSTRAPPING
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      initWebAppManifest();
+      loadPersistedData();
+      initCloudFromUrlParams();
+      bindRadarEvents();
+      renderBrandEmblems();
+      updateClocksAndTimers();
+      updateCloudSyncIndicators();
+      setInterval(updateClocksAndTimers, 1000);
+
+      if (state.session) enterAuthenticatedApp();
+      else showLoginScreen();
+      refreshIcons();
+
+      if (state.cloudDbUrl) {
+        pullFromCloud(true);
+      }
+      setInterval(() => {
+        if (state.cloudDbUrl && !document.hidden) pullFromCloud(true);
+      }, 8000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && state.cloudDbUrl) pullFromCloud(true);
+      });
+    });
+  </script>
+</body>
+</html>
